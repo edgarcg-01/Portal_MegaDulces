@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, forkJoin, map, of, switchMap, tap } from 'rxjs';
+import { Observable, defer, forkJoin, map, of, switchMap, tap } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { TelemetryService } from '../../core/telemetry/telemetry.service';
@@ -185,27 +185,40 @@ export class PortalService {
   readonly cartId = signal<string | null>(null);
   readonly cartDetail = signal<Order | null>(null);
 
+  /**
+   * Reconcilia el carrito con la verdad del servidor.
+   *
+   * E2 — colapso de round-trips: si ya conocemos el draft (`cartId`), pegamos
+   * UN solo `orderById` (1 hop) en vez de `getActiveDraft` → `orderById` (2 hops).
+   * Cada "+1/-1" del catálogo dispara este reconcile, así que reducirlo a la
+   * mitad es lo que más se siente en conexiones lentas (estándar q-commerce).
+   * El camino de 2 hops solo corre en frío (cartId desconocido) o si el fast
+   * path falla.
+   */
   refreshCart(): void {
+    const known = this.cartId();
+    if (known) {
+      this.orderById(known).subscribe({
+        next: (full) => this.setCartFromOrder(full),
+        error: () => this.resolveCartFromScratch(),
+      });
+      return;
+    }
+    this.resolveCartFromScratch();
+  }
+
+  private resolveCartFromScratch(): void {
     this.getActiveDraft().subscribe({
       next: (d) => {
         if (!d) {
-          this.cartLineCount.set(0);
-          this.cartTotal.set(0);
-          this.cartId.set(null);
-          this.cartDetail.set(null);
+          this.clearCart();
           return;
         }
         this.cartId.set(d.id);
-        // `/orders/my` (list endpoint) no popula `lines` — solo trae el header
-        // del order. Para count/total reales, encadenamos `orderById` que sí
-        // devuelve el order completo con lines. Mismo signal alimenta el badge
-        // del nav, el FAB con total, y el drawer del catálogo.
+        // `/orders/my` (list endpoint) no popula `lines` — solo trae el header.
+        // Para count/total reales encadenamos `orderById`.
         this.orderById(d.id).subscribe({
-          next: (full) => {
-            this.cartDetail.set(full);
-            this.cartLineCount.set(Array.isArray(full.lines) ? full.lines.length : 0);
-            this.cartTotal.set(Number(full.total) || 0);
-          },
+          next: (full) => this.setCartFromOrder(full),
           error: () => {
             this.cartDetail.set(null);
             this.cartLineCount.set(0);
@@ -213,13 +226,65 @@ export class PortalService {
           },
         });
       },
-      error: () => {
-        this.cartLineCount.set(0);
-        this.cartTotal.set(0);
-        this.cartId.set(null);
-        this.cartDetail.set(null);
-      },
+      error: () => this.clearCart(),
     });
+  }
+
+  private setCartFromOrder(full: Order): void {
+    this.cartId.set(full.id);
+    this.cartDetail.set(full);
+    this.cartLineCount.set(Array.isArray(full.lines) ? full.lines.length : 0);
+    this.cartTotal.set(Number(full.total) || 0);
+  }
+
+  private clearCart(): void {
+    this.cartLineCount.set(0);
+    this.cartTotal.set(0);
+    this.cartId.set(null);
+    this.cartDetail.set(null);
+  }
+
+  // ── Updates optimistas ──────────────────────────────────────────────────────
+  // Mueven los signals del carrito ANTES de la respuesta del server, para que el
+  // badge/FAB respondan al instante (sensación Rappi). El `refreshCart()` que
+  // corre en el `tap` de cada mutación reconcilia con la verdad del backend
+  // (precio, impuesto, promos) — y revierte si la operación falló.
+
+  private optimisticBumpForAdd(productId: string): void {
+    const cur = this.cartDetail();
+    const exists = !!cur?.lines?.some((l) => l.product_id === productId);
+    // Si el producto ya estaba, el backend hace merge de cantidad → el count no
+    // cambia. Si es nuevo, +1 inmediato.
+    if (!exists) this.cartLineCount.update((n) => n + 1);
+  }
+
+  private optimisticRemove(lineId: string): void {
+    const cur = this.cartDetail();
+    if (!cur?.lines) return;
+    const line = cur.lines.find((l) => l.id === lineId);
+    if (!line) return;
+    const newLines = cur.lines.filter((l) => l.id !== lineId);
+    this.cartDetail.set({ ...cur, lines: newLines });
+    this.cartLineCount.set(newLines.length);
+    this.cartTotal.update((t) => Math.max(0, t - (Number(line.line_total) || 0)));
+  }
+
+  private optimisticUpdate(lineId: string, newQty: number): void {
+    const cur = this.cartDetail();
+    if (!cur?.lines) return;
+    const idx = cur.lines.findIndex((l) => l.id === lineId);
+    if (idx < 0) return;
+    const line = cur.lines[idx];
+    const oldQty = Number(line.quantity) || 0;
+    if (oldQty <= 0) return;
+    const oldTotal = Number(line.line_total) || 0;
+    // Escala proporcional: aproximación del nuevo total (el backend recalcula
+    // impuesto/promo exactos en el reconcile). Suficiente para el feedback.
+    const newTotal = oldTotal * (newQty / oldQty);
+    const newLines = [...cur.lines];
+    newLines[idx] = { ...line, quantity: newQty, line_total: newTotal };
+    this.cartDetail.set({ ...cur, lines: newLines });
+    this.cartTotal.update((t) => Math.max(0, t - oldTotal + newTotal));
   }
 
   /**
@@ -419,15 +484,21 @@ export class PortalService {
   }
 
   addLine(orderId: string, productId: string, quantity: number): Observable<OrderLine> {
-    return this.http
-      .post<OrderLine>(`${this.base}/orders/${orderId}/lines`, {
+    return defer(() => {
+      this.optimisticBumpForAdd(productId);
+      return this.http.post<OrderLine>(`${this.base}/orders/${orderId}/lines`, {
         product_id: productId,
         quantity,
-      })
-      .pipe(tap(() => {
-        this.refreshCart();
-        this.telemetry.track('cart_line_added', { product_id: productId, quantity });
-      }));
+      });
+    }).pipe(
+      tap({
+        next: () => {
+          this.refreshCart();
+          this.telemetry.track('cart_line_added', { product_id: productId, quantity });
+        },
+        error: () => this.refreshCart(), // reconcilia/revierte el optimismo
+      }),
+    );
   }
 
   /**
@@ -499,21 +570,27 @@ export class PortalService {
   }
 
   updateLine(orderId: string, lineId: string, quantity: number): Observable<OrderLine> {
-    return this.http
-      .patch<OrderLine>(`${this.base}/orders/${orderId}/lines/${lineId}`, { quantity })
-      .pipe(tap(() => this.refreshCart()));
+    return defer(() => {
+      this.optimisticUpdate(lineId, quantity);
+      return this.http.patch<OrderLine>(`${this.base}/orders/${orderId}/lines/${lineId}`, { quantity });
+    }).pipe(tap({ next: () => this.refreshCart(), error: () => this.refreshCart() }));
   }
 
   removeLine(orderId: string, lineId: string) {
-    return this.http
-      .delete<{ deleted: boolean }>(`${this.base}/orders/${orderId}/lines/${lineId}`)
-      .pipe(tap(() => this.refreshCart()));
+    return defer(() => {
+      this.optimisticRemove(lineId);
+      return this.http.delete<{ deleted: boolean }>(`${this.base}/orders/${orderId}/lines/${lineId}`);
+    }).pipe(tap({ next: () => this.refreshCart(), error: () => this.refreshCart() }));
   }
 
   confirm(orderId: string): Observable<Order> {
     return this.http
       .post<Order>(`${this.base}/orders/${orderId}/confirm`, {})
       .pipe(tap((order) => {
+        // El draft dejó de ser draft: limpiamos cartId para forzar la
+        // resolución desde cero (getActiveDraft → null → carrito vacío). Sin
+        // esto el fast path de refreshCart resucitaría el pedido ya confirmado.
+        this.cartId.set(null);
         this.refreshCart();
         // Evento bottom-of-funnel: la conversión real del portal.
         this.telemetry.track('order_confirmed', {
@@ -526,7 +603,10 @@ export class PortalService {
   cancel(orderId: string, reason?: string) {
     return this.http
       .post<Order>(`${this.base}/orders/${orderId}/cancel`, { reason })
-      .pipe(tap(() => this.refreshCart()));
+      .pipe(tap(() => {
+        this.cartId.set(null); // mismo motivo que en confirm()
+        this.refreshCart();
+      }));
   }
 
   // ─── My orders ───
