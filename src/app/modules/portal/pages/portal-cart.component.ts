@@ -42,7 +42,7 @@ function hashColor(key: string): string {
     ConfirmDialogModule,
     TooltipModule,
   ],
-  providers: [ConfirmationService],
+  providers: [ConfirmationService, CurrencyPipe],
   template: `
     <p-confirmDialog></p-confirmDialog>
 
@@ -106,7 +106,7 @@ function hashColor(key: string): string {
               <div class="ca-line-meta">
                 <span class="ca-meta-item">
                   <i class="pi pi-tag"></i>
-                  {{ fmtMoney(line.unit_price) }}/u
+                  {{ line.unit_price | currency:'MXN':'symbol-narrow':'1.2-2' }}/u
                 </span>
                 <span class="ca-meta-item">
                   IVA {{ taxPct(line.tax_rate) }}%
@@ -115,7 +115,7 @@ function hashColor(key: string): string {
                   <i class="pi pi-megaphone"></i>
                   {{ line.applied_promo_code }}
                   <em *ngIf="lineSavings(line) > 0">
-                    −{{ fmtMoney(lineSavings(line)) }}
+                    −{{ lineSavings(line) | currency:'MXN':'symbol-narrow':'1.2-2' }}
                   </em>
                 </span>
               </div>
@@ -148,7 +148,7 @@ function hashColor(key: string): string {
 
             <div class="ca-line-total">
               <span class="ca-line-label">Total</span>
-              <b>{{ fmtMoney(line.line_total) }}</b>
+              <b>{{ line.line_total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
             </div>
 
             <button
@@ -185,29 +185,29 @@ function hashColor(key: string): string {
               </div>
               <div class="ca-summary-row">
                 <span>Subtotal</span>
-                <b>{{ fmtMoney(c.subtotal) }}</b>
+                <b>{{ c.subtotal | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row">
                 <span>IVA</span>
-                <b>{{ fmtMoney(c.tax_total) }}</b>
+                <b>{{ c.tax_total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row ca-summary-savings" *ngIf="totalLineSavings() > 0">
                 <span>
                   <i class="pi pi-tag"></i> Ahorro promos
                 </span>
-                <b>−{{ fmtMoney(totalLineSavings()) }}</b>
+                <b>−{{ totalLineSavings() | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row ca-summary-savings" *ngIf="basketDiscount() > 0">
                 <span>
                   <i class="pi pi-megaphone"></i> {{ c.basket_promo_code }}
                 </span>
-                <b>−{{ fmtMoney(basketDiscount()) }}</b>
+                <b>−{{ basketDiscount() | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
             </div>
 
             <div class="ca-summary-total">
               <span>Total</span>
-              <b>{{ fmtMoney(c.total) }}</b>
+              <b>{{ c.total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
             </div>
 
             <button
@@ -668,11 +668,13 @@ export class PortalCartComponent implements OnInit {
     });
   }
 
+  private currency = inject(CurrencyPipe);
+
   confirm(): void {
     const c = this.cart();
     if (!c) return;
     this.confirmSvc.confirm({
-      message: `¿Confirmar pedido por ${this.fmtMoney(c.total)}? Vamos a reservar el stock y avisar a Mega Dulces para que lo aprueben.`,
+      message: `¿Confirmar pedido por ${this.currency.transform(c.total, 'MXN', 'symbol-narrow', '1.2-2')}? Vamos a reservar el stock y avisar a Mega Dulces para que lo aprueben.`,
       header: 'Confirmar pedido',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
@@ -756,9 +758,6 @@ export class PortalCartComponent implements OnInit {
     return String(n);
   }
 
-  fmtMoney(n: any): string {
-    return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(n) || 0);
-  }
   fmtDate(s: string): string {
     return new Date(s).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' } as any);
   }
