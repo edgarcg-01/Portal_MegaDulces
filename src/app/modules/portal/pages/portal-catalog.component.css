@@ -8,6 +8,12 @@
         gap: 1rem;
         flex-wrap: wrap;
       }
+      /* Mobile: el botón "Recomendado para ti" baja debajo del título en vez de
+         quedar apretado al lado del h1 que envuelve a 2 líneas. */
+      @media (max-width: 640px) {
+        .cat-page-head { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+        .cat-page-head .portal-btn-ember { align-self: flex-start; }
+      }
       .cat-h1 {
         font-family: var(--font-display, inherit);
         font-optical-sizing: auto;
@@ -795,8 +801,8 @@
         background: transparent;
         border: none;
         color: var(--text-faint);
-        width: 24px;
-        height: 24px;
+        width: 36px;
+        height: 36px;
         border-radius: var(--r-pill);
         cursor: pointer;
         display: grid;
@@ -863,8 +869,8 @@
         gap: 0.25rem;
       }
       .cat-drawer-line-qty .cat-qty-btn {
-        width: 24px;
-        height: 24px;
+        width: 40px;
+        height: 40px;
         border-radius: 6px;
         background: var(--surface-ground);
         border: none;

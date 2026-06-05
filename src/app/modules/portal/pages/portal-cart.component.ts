@@ -390,7 +390,7 @@ function hashColor(key: string): string {
       .ca-qty-btn {
         background: var(--surface-ground);
         border: none;
-        width: 40px;
+        width: 44px;
         height: 100%;
         cursor: pointer;
         color: var(--text-main);
