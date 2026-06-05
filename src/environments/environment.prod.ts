@@ -6,4 +6,6 @@ export const environment = {
   production: true,
   apiUrl: '/api',
   envName: 'production' as 'local' | 'preview' | 'production',
+  release: 'portal@1.0.0',
+  telemetry: { sampleRate: 1 }, // bajar a 0.2–0.5 si el volumen crece
 };

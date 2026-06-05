@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, forkJoin, map, of, switchMap, tap } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { TelemetryService } from '../../core/telemetry/telemetry.service';
 
 // ─────────── Tipos ───────────
 
@@ -176,6 +177,7 @@ export interface OrderShipmentEntry {
 @Injectable({ providedIn: 'root' })
 export class PortalService {
   private readonly http = inject(HttpClient);
+  private readonly telemetry = inject(TelemetryService);
   private readonly base = environment.apiUrl + '/commercial';
 
   readonly cartLineCount = signal<number>(0);
@@ -422,7 +424,10 @@ export class PortalService {
         product_id: productId,
         quantity,
       })
-      .pipe(tap(() => this.refreshCart()));
+      .pipe(tap(() => {
+        this.refreshCart();
+        this.telemetry.track('cart_line_added', { product_id: productId, quantity });
+      }));
   }
 
   /**
@@ -508,7 +513,14 @@ export class PortalService {
   confirm(orderId: string): Observable<Order> {
     return this.http
       .post<Order>(`${this.base}/orders/${orderId}/confirm`, {})
-      .pipe(tap(() => this.refreshCart()));
+      .pipe(tap((order) => {
+        this.refreshCart();
+        // Evento bottom-of-funnel: la conversión real del portal.
+        this.telemetry.track('order_confirmed', {
+          order_id: orderId,
+          total: Number(order?.total) || 0,
+        });
+      }));
   }
 
   cancel(orderId: string, reason?: string) {
@@ -569,10 +581,15 @@ export class PortalService {
   // ─── Búsqueda semántica del catálogo (Voyage + pgvector) ───
 
   smartSearch(query: string, limit = 24): Observable<SmartSearchResponse> {
-    return this.http.post<SmartSearchResponse>(`${this.base}/catalog/search`, {
-      query,
-      limit,
-    });
+    return this.http
+      .post<SmartSearchResponse>(`${this.base}/catalog/search`, { query, limit })
+      .pipe(tap((res) =>
+        this.telemetry.track('catalog_search', {
+          query_len: query.length,
+          mode: res?.mode,
+          results: res?.results?.length ?? 0,
+        }),
+      ));
   }
 }
 

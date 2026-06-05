@@ -18,13 +18,14 @@
     "@angular/forms": "^18.2.0",
     "@angular/platform-browser": "^18.2.0",
     "@angular/router": "^18.2.0",
-    "@primeng/themes": "^21.0.4",
-    "primeng": "^18.0.2",
-    "primeicons": "^7.0.0",
-    "socket.io-client": "^4.8.3",
     "@casl/ability": "^6.8.1",
+    "@primeng/themes": "^21.0.4",
+    "primeicons": "^7.0.0",
+    "primeng": "^18.0.2",
     "rxjs": "^7.8.1",
+    "socket.io-client": "^4.8.3",
     "tslib": "^2.3.0",
+    "web-vitals": "^4.2.4",
     "zone.js": "~0.14.10"
   },
   "devDependencies": {

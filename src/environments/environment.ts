@@ -8,4 +8,6 @@ export const environment = {
   production: false,
   apiUrl: 'http://localhost:3334/api', // backend local directo
   envName: 'local' as 'local' | 'preview' | 'production',
+  release: 'portal@1.0.0',
+  telemetry: { sampleRate: 1 }, // 1 = 100% de sesiones en dev
 };
