@@ -4,16 +4,17 @@
 # nginx estático que sirve el SPA + proxy de /api y del WebSocket de alertas al
 # backend (servicio principal) vía $API_UPSTREAM. Build context = raíz del repo.
 #
-# ⚠️ Reemplazar PORTAL_SERVICE_ID por el Service ID real de Railway (UUID) para
-#    que el cache de build persista entre deploys (igual buildea sin eso).
+# Nota: sin BuildKit cache mounts a propósito — Railway exige que el `id` del
+# cache sea el del propio servicio (s/<service-id>-...); con placeholder rompe
+# el parse. Para acelerar builds, agregá los `--mount=type=cache,id=s/<ID>-npm`
+# usando el Service ID real una vez creado el servicio.
 # ─────────────────────────────────────────────────────────────────────────────
 
 FROM node:20-bookworm-slim AS deps
 WORKDIR /app
 ENV NPM_CONFIG_LOGLEVEL=warn NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false CI=true
 COPY package*.json ./
-RUN --mount=type=cache,id=s/PORTAL_SERVICE_ID-npm,target=/root/.npm \
-    npm ci
+RUN npm ci
 
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
@@ -23,11 +24,9 @@ COPY . .
 RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build:prod
 
 FROM node:20-slim AS runner
-RUN --mount=type=cache,id=s/PORTAL_SERVICE_ID-apt-cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,id=s/PORTAL_SERVICE_ID-apt-lists,target=/var/lib/apt,sharing=locked \
-    rm -f /etc/apt/apt.conf.d/docker-clean && \
-    apt-get update && \
+RUN apt-get update && \
     apt-get install -y --no-install-recommends nginx-light gettext-base tini tzdata && \
+    rm -rf /var/lib/apt/lists/* && \
     ln -sf /usr/share/zoneinfo/America/Mexico_City /etc/localtime && \
     sed -i 's|pid /run/nginx.pid;|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf && \
     chown -R node:node /var/log/nginx /var/lib/nginx /usr/share/nginx/html /etc/nginx/sites-available
