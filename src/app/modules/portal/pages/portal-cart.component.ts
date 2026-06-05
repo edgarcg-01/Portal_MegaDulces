@@ -52,7 +52,7 @@ function hashColor(key: string): string {
           <i class="pi pi-shopping-cart" aria-hidden="true"></i>
           Tu carrito
         </span>
-        <h1>Revisá tu pedido</h1>
+        <h1>Revisa tu pedido</h1>
         <p class="portal-page-sub" *ngIf="cart() as c">
           <span class="ca-code">{{ c.code }}</span>
           <span class="ca-sep">·</span>
@@ -76,7 +76,7 @@ function hashColor(key: string): string {
         <i class="pi pi-shopping-cart" aria-hidden="true"></i>
       </div>
       <h2>Tu carrito está vacío</h2>
-      <p>Explorá el catálogo y armá tu pedido en minutos.</p>
+      <p>Explora el catálogo y arma tu pedido en minutos.</p>
       <div class="portal-empty-actions">
         <button type="button" class="portal-btn-primary" (click)="goCatalog()">
           <i class="pi pi-th-large" aria-hidden="true"></i> Ir al catálogo
@@ -310,7 +310,7 @@ function hashColor(key: string): string {
         display: grid;
         place-items: center;
         font-weight: 800;
-        font-size: 1.125rem;
+        font-size: var(--fs-h2);
         font-variant-numeric: tabular-nums;
         box-shadow: inset 0 -8px 14px rgba(0,0,0,0.12);
         flex-shrink: 0;
@@ -326,21 +326,21 @@ function hashColor(key: string): string {
         min-width: 0;
       }
       .ca-line-label {
-        font-size: 0.625rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-faint);
       }
       .ca-line-brand {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--text-muted);
       }
       .ca-line-name {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
         line-height: 1.25;
@@ -348,7 +348,7 @@ function hashColor(key: string): string {
       .ca-line-meta {
         display: flex;
         gap: 0.75rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
       }
       .ca-meta-item { display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -375,7 +375,7 @@ function hashColor(key: string): string {
         text-align: center;
         border: none;
         outline: none;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         background: transparent;
@@ -395,7 +395,7 @@ function hashColor(key: string): string {
         cursor: pointer;
         color: var(--text-main);
         font-weight: 700;
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         display: grid;
         place-items: center;
         transition: background-color 100ms var(--ease-standard);
@@ -414,7 +414,7 @@ function hashColor(key: string): string {
         gap: 0.125rem;
       }
       .ca-line-total b {
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -445,7 +445,7 @@ function hashColor(key: string): string {
         border-radius: var(--r-md);
         color: var(--text-muted);
       }
-      .ca-no-lines i { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+      .ca-no-lines i { font-size: var(--fs-h2); display: block; margin-bottom: 0.5rem; }
 
       /* ── SUMMARY ────────────────────────────────────────────────── */
       .ca-summary {
@@ -469,7 +469,7 @@ function hashColor(key: string): string {
       }
       .ca-summary-title {
         margin: 0 0 1rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
       }
@@ -482,7 +482,7 @@ function hashColor(key: string): string {
       .ca-summary-row {
         display: flex;
         justify-content: space-between;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
       }
       .ca-summary-row span { color: var(--text-muted); }
       .ca-summary-row b {
@@ -515,14 +515,14 @@ function hashColor(key: string): string {
         margin-bottom: 0.875rem;
       }
       .ca-summary-total span {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.04em;
       }
       .ca-summary-total b {
-        font-size: 1.5rem;
+        font-size: var(--fs-h1);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -536,7 +536,7 @@ function hashColor(key: string): string {
         border: none;
         padding: 0.625rem;
         font-weight: 600;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         cursor: pointer;
         margin-top: 0.5rem;
         border-radius: var(--r-md);
@@ -554,7 +554,7 @@ function hashColor(key: string): string {
 
       .ca-summary-note {
         margin: 0.875rem 0 0;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-faint);
         text-align: center;
         display: flex;

@@ -613,7 +613,7 @@
       .cat-main-head h2 {
         margin: 0;
         font-family: var(--font-display, inherit);
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--text-main);
@@ -625,7 +625,7 @@
         padding: 2rem;
         color: var(--text-muted);
       }
-      .cat-empty-grid i { font-size: 1.75rem; display: block; margin-bottom: 0.5rem; }
+      .cat-empty-grid i { font-size: var(--fs-h1); display: block; margin-bottom: 0.5rem; }
 
       .cat-bestsellers { margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
       .cat-bestsellers-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .625rem; }
@@ -1097,7 +1097,7 @@
         height: 32px;
         flex-shrink: 0;
       }
-      .cat-fab-icon i { font-size: 1.125rem; }
+      .cat-fab-icon i { font-size: var(--fs-h2); }
       .cat-fab-count {
         position: absolute;
         top: -4px;
@@ -1202,7 +1202,7 @@
       .cat-drawer-head h3 {
         margin: 0;
         font-family: var(--font-display, inherit);
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--text-main);
@@ -1427,7 +1427,7 @@
       .cat-sheet-name {
         margin: 0;
         font-family: var(--font-display, inherit);
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         font-weight: 700;
         color: var(--text-main);
         letter-spacing: -0.02em;

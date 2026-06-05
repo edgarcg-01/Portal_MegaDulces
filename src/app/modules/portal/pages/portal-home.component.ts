@@ -74,9 +74,9 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         </span>
         <h1 class="ph-hero-h1">
           @if (featuredPromo()) {
-            Aprovechá la promo<br>del mes.
+            Aprovecha la promo<br>del mes.
           } @else {
-            Reabastecé tu tienda<br>en minutos.
+            Reabastece tu tienda<br>en minutos.
           }
         </h1>
         @if (featuredPromo(); as fp) {
@@ -170,7 +170,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         </span>
         <div class="ph-trust-text">
           <strong>Entrega 24-48h</strong>
-          <span>Pedí hoy, recibí mañana</span>
+          <span>Pide hoy, recibe mañana</span>
         </div>
       </div>
       <div class="ph-trust-divider" aria-hidden="true"></div>
@@ -308,8 +308,8 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       </header>
 
       <div *ngIf="orders().length === 0" class="ph-empty">
-        <h3>Aún no tenés pedidos</h3>
-        <p>Explorá el catálogo y armá tu primer pedido en minutos.</p>
+        <h3>Aún no tienes pedidos</h3>
+        <p>Explora el catálogo y arma tu primer pedido en minutos.</p>
         <button type="button" class="portal-btn-hero portal-btn-pill" (click)="goCatalog()">
           Explorar catálogo
           <i class="pi pi-arrow-right" aria-hidden="true"></i>
@@ -385,7 +385,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         gap: 1rem;
         padding: 0.5rem 0;
         margin-bottom: 1.5rem;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         flex-wrap: wrap;
       }
       .ph-ribbon-greet {
@@ -429,7 +429,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         color: #fff;
         transform: translateX(2px);
       }
-      .ph-ribbon-live i { font-size: 0.7rem; }
+      .ph-ribbon-live i { font-size: var(--fs-micro); }
 
       /* ── [1.5] BANNER DE MARKETING ──────────────────────────────── */
       .ph-banner {
@@ -480,14 +480,14 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 800;
         color: var(--brand-700);
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: 1rem;
       }
-      .ph-hero-eyebrow i { font-size: 0.7rem; }
+      .ph-hero-eyebrow i { font-size: var(--fs-micro); }
       .ph-hero-h1 {
         font-family: var(--font-display);
         font-optical-sizing: auto;
@@ -501,7 +501,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       .ph-hero-promo-name {
         display: inline-block;
         font-family: var(--font-body);
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--brand-700);
         background: rgba(255, 255, 255, 0.55);
@@ -512,7 +512,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         letter-spacing: -0.005em;
       }
       .ph-hero-lead {
-        font-size: 1.0625rem;
+        font-size: var(--fs-h3);
         line-height: 1.5;
         color: var(--neutral-700);
         margin: 0 0 1.75rem;
@@ -527,7 +527,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
 
       /* Botones del hero usan los átomos .portal-btn-hero / .portal-btn-ghost
          (ver styles.css). Acá solo la microinteracción del ícono del ghost. */
-      .ph-btn-ghost i { font-size: 0.7rem; transition: transform 180ms var(--ease-standard); }
+      .ph-btn-ghost i { font-size: var(--fs-micro); transition: transform 180ms var(--ease-standard); }
       .ph-btn-ghost:hover i { transform: translateX(3px); }
 
       .ph-hero-illust {
@@ -567,19 +567,19 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         box-shadow: 0 12px 26px -14px rgba(240, 90, 40, 0.25);
       }
       .ph-search-icon {
-        font-size: 1.125rem;
+        font-size: var(--fs-h3);
         color: var(--brand-700);
         flex-shrink: 0;
       }
       .ph-search-placeholder {
         flex: 1;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 500;
         color: var(--text-muted);
       }
       .ph-search-kbd {
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         padding: 0.25rem 0.5rem;
         background: var(--neutral-100);
@@ -600,7 +600,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         border: 1px solid var(--neutral-200);
         border-radius: var(--r-pill);
         font-family: var(--font-body);
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         color: var(--text-main);
         cursor: pointer;
@@ -642,13 +642,13 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-trust-text { display: flex; flex-direction: column; min-width: 0; }
       .ph-trust-text strong {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--neutral-950);
         line-height: 1.2;
       }
       .ph-trust-text span {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         line-height: 1.3;
       }
@@ -685,7 +685,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         line-height: 1.1;
       }
       .ph-section-link {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--brand-700);
         text-decoration: none;
@@ -744,7 +744,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         color: #fff;
       }
       .ph-promo-feature p {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         margin: 0;
         opacity: 0.9;
         line-height: 1.45;
@@ -758,7 +758,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-promo-side h3 {
         font-family: var(--font-display);
-        font-size: 1.125rem;
+        font-size: var(--fs-h2);
         font-weight: 700;
         letter-spacing: -0.01em;
         margin: 0;
@@ -766,7 +766,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         color: var(--neutral-950);
       }
       .ph-promo-side p {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
         margin: 0;
         line-height: 1.4;
@@ -776,7 +776,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         overflow: hidden;
       }
       .ph-promo-side footer {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         font-weight: 600;
         margin-top: auto;
@@ -784,7 +784,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
 
       .ph-promo-badge {
         align-self: flex-start;
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -803,13 +803,13 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 800;
         color: var(--brand-400);
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
-      .ph-promo-cta i { font-size: 0.75rem; transition: transform 180ms var(--ease-standard); }
+      .ph-promo-cta i { font-size: var(--fs-xs); transition: transform 180ms var(--ease-standard); }
       .ph-promo:hover .ph-promo-cta i { transform: translateX(3px); }
 
       /* ── [6] ATAJOS OPERATIVOS ──────────────────────────────────── */
@@ -852,7 +852,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-shortcut:hover .ph-shortcut-icon { transform: scale(1.05); }
       .ph-shortcut-label {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         letter-spacing: -0.005em;
       }
@@ -911,16 +911,16 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       .ph-history-status.is-pending_approval { background: var(--warn-soft-bg); color: var(--warn-soft-fg); }
       .ph-history-status.is-draft { background: var(--neutral-100); color: var(--text-muted); }
       .ph-history-status.is-cancelled { background: var(--bad-soft-bg); color: var(--bad-fg); }
-      .ph-history-status i { font-size: 0.9rem; }
+      .ph-history-status i { font-size: var(--fs-body); }
       .ph-history-info { display: flex; flex-direction: column; min-width: 0; }
       .ph-history-summary {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--neutral-950);
         line-height: 1.25;
       }
       .ph-history-meta {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         font-weight: 500;
         display: inline-flex;
@@ -930,14 +930,14 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-history-meta code {
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         background: var(--neutral-100);
         padding: 0.1rem 0.4rem;
         border-radius: 4px;
       }
       .ph-history-dot { color: var(--neutral-300); }
       .ph-history-total {
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         color: var(--neutral-950);
         font-variant-numeric: tabular-nums;
@@ -946,7 +946,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-history-chevron {
         color: var(--text-muted);
-        font-size: 0.85rem;
+        font-size: var(--fs-body);
         flex-shrink: 0;
       }
 
@@ -959,7 +959,7 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-empty h3 {
         font-family: var(--font-display);
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         font-weight: 700;
         margin: 0 0 0.5rem;
         color: var(--neutral-950);
@@ -981,14 +981,14 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
       }
       .ph-foot-item { display: flex; flex-direction: column; gap: 0.2rem; }
       .ph-foot-item strong {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--text-muted);
       }
       .ph-foot-item span {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 600;
         color: var(--neutral-950);
         line-height: 1.3;

@@ -191,14 +191,14 @@ import type { PriceRow } from '../portal.service';
         gap: 0.25rem;
         padding: 0.2rem 0.5rem;
         border-radius: var(--r-pill);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         background: var(--bad-fg);
         color: #fff;
         z-index: 2;
         box-shadow: 0 1px 3px rgba(0,0,0,0.15);
       }
-      .cat-card-promo-pill i { font-size: 0.7rem; }
+      .cat-card-promo-pill i { font-size: var(--fs-micro); }
       .cat-card-stock-pill {
         position: absolute;
         top: 8px;
@@ -207,7 +207,7 @@ import type { PriceRow } from '../portal.service';
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         padding: 0.25rem 0.55rem;
         background: var(--warn-soft-bg);
@@ -215,7 +215,7 @@ import type { PriceRow } from '../portal.service';
         border: 1px solid var(--warn-border);
         border-radius: var(--r-pill);
       }
-      .cat-card-stock-pill i { font-size: 0.7rem; }
+      .cat-card-stock-pill i { font-size: var(--fs-micro); }
       .cat-card-score-pill {
         position: absolute;
         top: 8px;
@@ -224,7 +224,7 @@ import type { PriceRow } from '../portal.service';
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         padding: 0.25rem 0.55rem;
         background: var(--card-bg);
@@ -233,7 +233,7 @@ import type { PriceRow } from '../portal.service';
         border-radius: var(--r-pill);
         font-variant-numeric: tabular-nums;
       }
-      .cat-card-score-pill i { font-size: 0.6rem; color: var(--brand-700); }
+      .cat-card-score-pill i { font-size: var(--fs-nano); color: var(--brand-700); }
 
       .cat-card-body {
         padding: 0.75rem 0.875rem 0.875rem;
@@ -243,14 +243,14 @@ import type { PriceRow } from '../portal.service';
         flex: 1;
       }
       .cat-card-brand {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-muted);
       }
       .cat-card-name {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 600;
         margin: 0;
         line-height: 1.3;
@@ -268,20 +268,20 @@ import type { PriceRow } from '../portal.service';
         margin-top: 0.25rem;
       }
       .cat-card-price {
-        font-size: 1.0625rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.01em;
       }
       .cat-card-price-na {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         color: var(--text-muted);
         letter-spacing: normal;
       }
       .cat-card-min {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         color: var(--text-muted);
         background: var(--neutral-100);
@@ -300,7 +300,7 @@ import type { PriceRow } from '../portal.service';
         border: none;
         background: var(--neutral-950);
         color: var(--brand-400);
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
         cursor: pointer;
         display: grid;
         place-items: center;
@@ -346,7 +346,7 @@ import type { PriceRow } from '../portal.service';
         cursor: pointer;
         display: grid;
         place-items: center;
-        font-size: 0.85rem;
+        font-size: var(--fs-body);
         border-radius: var(--r-pill);
         transition: background-color 120ms var(--ease-standard), transform 120ms var(--ease-standard);
       }
@@ -356,7 +356,7 @@ import type { PriceRow } from '../portal.service';
       .cat-stepper-val {
         min-width: 22px;
         text-align: center;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 800;
         font-variant-numeric: tabular-nums;
         color: var(--brand-400);
@@ -379,7 +379,7 @@ import type { PriceRow } from '../portal.service';
         border-bottom: none;
         border-right: 1px solid var(--border-color);
       }
-      :host(.is-list) .cat-card-img-initials { font-size: 1.1rem; }
+      :host(.is-list) .cat-card-img-initials { font-size: var(--fs-h3); }
       :host(.is-list) .cat-card-stock-pill,
       :host(.is-list) .cat-card-score-pill,
       :host(.is-list) .cat-card-promo-pill { display: none; }

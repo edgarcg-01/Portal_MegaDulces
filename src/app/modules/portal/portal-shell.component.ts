@@ -321,11 +321,11 @@ interface NavItem {
       .portal-brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
       .portal-brand-name {
         font-weight: 700;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: var(--text-main);
       }
       .portal-brand-sub {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         color: var(--text-muted);
         text-transform: uppercase;
@@ -348,7 +348,7 @@ interface NavItem {
         border-radius: 10px;
         color: var(--text-muted);
         text-decoration: none;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 500;
         position: relative;
         transition: background-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
@@ -380,7 +380,7 @@ interface NavItem {
         width: 22px;
         height: 22px;
       }
-      .portal-nav-icon-wrap i { font-size: 1rem; }
+      .portal-nav-icon-wrap i { font-size: var(--fs-h3); }
 
       .portal-cart-badge {
         position: absolute;
@@ -392,7 +392,7 @@ interface NavItem {
         border-radius: 9px;
         background: var(--brand-400);
         color: var(--neutral-950);
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 800;
         line-height: 18px;
         text-align: center;
@@ -423,7 +423,7 @@ interface NavItem {
         display: grid;
         place-items: center;
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
         flex-shrink: 0;
       }
       .portal-user-info {
@@ -434,7 +434,7 @@ interface NavItem {
         overflow: hidden;
       }
       .portal-user-name {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 600;
         color: var(--text-main);
         overflow: hidden;
@@ -442,7 +442,7 @@ interface NavItem {
         white-space: nowrap;
       }
       .portal-user-role {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-muted);
       }
 
@@ -479,7 +479,7 @@ interface NavItem {
         text-decoration: none;
         color: var(--text-main);
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
       }
       .portal-brand-logo-mobile {
         width: 32px;
@@ -546,7 +546,7 @@ interface NavItem {
         border-radius: 9999px;
         text-decoration: none;
         color: var(--text-muted);
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 600;
         transition:
           color 220ms var(--ease-standard),
@@ -574,7 +574,7 @@ interface NavItem {
         width: 22px;
         height: 22px;
       }
-      .portal-tab-icon-wrap i { font-size: 1.125rem; }
+      .portal-tab-icon-wrap i { font-size: var(--fs-h2); }
       .portal-tab-label {
         line-height: 1;
         letter-spacing: 0.02em;
@@ -594,7 +594,7 @@ interface NavItem {
         border-radius: 9px;
         background: var(--brand-400);
         color: var(--neutral-950);
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 800;
         line-height: 18px;
         text-align: center;
@@ -637,7 +637,7 @@ interface NavItem {
       }
       .portal-user-cog {
         color: var(--text-faint);
-        font-size: 0.9rem;
+        font-size: var(--fs-body);
         margin-left: auto;
       }
       .portal-user-card-btn:hover .portal-user-cog {
@@ -685,7 +685,7 @@ interface NavItem {
       }
       .ps-eyebrow {
         display: block;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -694,7 +694,7 @@ interface NavItem {
       }
       .ps-head h2 {
         margin: 0;
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         letter-spacing: -0.015em;
@@ -730,19 +730,19 @@ interface NavItem {
         align-items: center;
         gap: 0.5rem;
         margin: 0;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--text-muted);
       }
       .ps-section-title i {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         color: var(--text-muted);
       }
       .ps-section-count {
         margin-left: auto;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         color: var(--text-faint);
         text-transform: none;
@@ -767,7 +767,7 @@ interface NavItem {
         display: grid;
         place-items: center;
         font-weight: 700;
-        font-size: 1.0625rem;
+        font-size: var(--fs-h3);
         flex-shrink: 0;
       }
       .ps-user-info {
@@ -777,12 +777,12 @@ interface NavItem {
         min-width: 0;
       }
       .ps-user-name {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
       }
       .ps-user-role {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
       }
 
@@ -808,11 +808,11 @@ interface NavItem {
         border-radius: 8px;
         cursor: pointer;
         color: var(--text-muted);
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 600;
         transition: background-color 180ms var(--ease-standard), color 180ms var(--ease-standard);
       }
-      .ps-segment-btn i { font-size: 1rem; }
+      .ps-segment-btn i { font-size: var(--fs-h3); }
       .ps-segment-btn:hover:not(.active) {
         color: var(--text-main);
       }
@@ -824,7 +824,7 @@ interface NavItem {
       }
       .ps-hint {
         margin: 0;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-faint);
         line-height: 1.4;
       }
@@ -857,7 +857,7 @@ interface NavItem {
         display: grid;
         place-items: center;
       }
-      .ps-notif-icon i { font-size: 0.95rem; }
+      .ps-notif-icon i { font-size: var(--fs-h3); }
       .ps-notif-text {
         display: flex;
         flex-direction: column;
@@ -865,13 +865,13 @@ interface NavItem {
         min-width: 0;
       }
       .ps-notif-title {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
         line-height: 1.2;
       }
       .ps-notif-desc {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         line-height: 1.3;
       }
@@ -928,7 +928,7 @@ interface NavItem {
         border: 1px solid var(--bad-border);
         border-radius: 10px;
         font-weight: 700;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         cursor: pointer;
         transition: background-color 150ms var(--ease-standard);
       }

@@ -59,7 +59,7 @@ interface FilterChip {
     <div *ngIf="!loading() && orders().length === 0" class="portal-empty">
       <div class="portal-empty-icon"><i class="pi pi-inbox" aria-hidden="true"></i></div>
       <h2>Sin pedidos aún</h2>
-      <p>Cuando hagas tu primer pedido, lo verás acá.</p>
+      <p>Cuando hagas tu primer pedido, lo verás aquí.</p>
       <div class="portal-empty-actions">
         <button type="button" class="portal-btn-primary" (click)="goCatalog()">
           <i class="pi pi-arrow-right" aria-hidden="true"></i>
@@ -166,7 +166,7 @@ interface FilterChip {
         border: 1.5px solid var(--border-color);
         border-radius: var(--r-pill);
         padding: 0.375rem 0.75rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         color: var(--text-muted);
         cursor: pointer;
@@ -187,7 +187,7 @@ interface FilterChip {
       .po-filter-count {
         background: var(--neutral-100);
         color: var(--text-muted);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         padding: 0.1rem 0.45rem;
         border-radius: var(--r-pill);
@@ -207,21 +207,21 @@ interface FilterChip {
         color: var(--text-muted);
       }
       .po-no-match i {
-        font-size: 1.875rem;
+        font-size: var(--fs-h1);
         display: block;
         margin-bottom: 0.5rem;
         color: var(--text-faint);
       }
       .po-no-match p {
         margin: 0 0 1rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
       }
       .po-no-match-btn {
         background: transparent;
         border: 1.5px solid var(--border-color);
         color: var(--text-main);
         font-weight: 600;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         padding: 0.5rem 0.875rem;
         border-radius: var(--r-md);
         cursor: pointer;
@@ -303,13 +303,13 @@ interface FilterChip {
       }
       .po-card-code {
         font-weight: 800;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.01em;
       }
       .po-card-date {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         display: inline-flex;
         align-items: center;
@@ -318,7 +318,7 @@ interface FilterChip {
       .po-card-amounts {
         display: flex;
         gap: 0.75rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         margin-top: 0.125rem;
         font-variant-numeric: tabular-nums;
@@ -342,21 +342,21 @@ interface FilterChip {
         min-width: 130px;
       }
       .po-total-label {
-        font-size: 0.625rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-faint);
       }
       .po-card-total b {
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.01em;
       }
       .po-card-arrow {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         color: var(--text-faint);
         display: inline-flex;
@@ -381,7 +381,7 @@ interface FilterChip {
         color: var(--action, var(--brand-700));
         border-radius: var(--r-pill);
         font-family: var(--font-body);
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 700;
         cursor: pointer;
         transition: background-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
@@ -391,7 +391,7 @@ interface FilterChip {
         color: #fff;
       }
       .po-reorder:disabled { opacity: 0.6; cursor: progress; }
-      .po-reorder i { font-size: 0.75rem; }
+      .po-reorder i { font-size: var(--fs-xs); }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -455,9 +455,9 @@ export class PortalOrdersComponent implements OnInit {
   emptyMessage(): string {
     const m: Record<StatusFilter, string> = {
       all: 'No hay pedidos.',
-      draft: 'No tenés borradores abiertos. Andá al catálogo para empezar uno.',
+      draft: 'No tienes borradores abiertos. Ve al catálogo para empezar uno.',
       confirmed: 'No hay pedidos confirmados esperando entrega.',
-      fulfilled: 'Todavía no tenés pedidos entregados.',
+      fulfilled: 'Todavía no tienes pedidos entregados.',
       cancelled: 'No hay pedidos cancelados. ¡Buena noticia!',
     };
     return m[this.statusFilter()] || 'No hay pedidos en este estado.';
