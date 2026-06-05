@@ -14,4 +14,6 @@ echo "[portal] nginx en :${PORT} — API_UPSTREAM=${API_UPSTREAM}"
 envsubst '$PORT $API_UPSTREAM' < /etc/nginx/sites-available/default > /tmp/nginx.conf
 mv /tmp/nginx.conf /etc/nginx/sites-available/default
 
-nginx -g 'daemon off;'
+# exec → nginx reemplaza a sh y queda como hijo directo de tini, así recibe
+# SIGTERM sin intermediario (shutdown limpio en redeploys de Railway).
+exec nginx -g 'daemon off;'
