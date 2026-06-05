@@ -7,6 +7,13 @@ set -e
 PORT="${PORT:-10000}"
 : "${API_UPSTREAM:?[portal] API_UPSTREAM no seteado. Ej: https://<app-principal>.up.railway.app}"
 
+# nginx proxy_pass exige scheme (http/https). Si la var vino solo como dominio
+# (caso típico al pegarla en Railway), anteponemos https:// para no romper boot.
+case "$API_UPSTREAM" in
+  http://*|https://*) ;;
+  *) API_UPSTREAM="https://$API_UPSTREAM" ;;
+esac
+
 echo "[portal] nginx en :${PORT} — API_UPSTREAM=${API_UPSTREAM}"
 
 # Solo sustituimos $PORT y $API_UPSTREAM; las demás ($host, $remote_addr, ...)
