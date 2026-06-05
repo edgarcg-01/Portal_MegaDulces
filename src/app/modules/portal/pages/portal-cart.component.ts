@@ -131,7 +131,7 @@ function hashColor(key: string): string {
               >−</button>
               <input
                 type="number"
-                [ngModel]="line.quantity"
+                [ngModel]="+line.quantity"
                 (ngModelChange)="updateQty(line, $event)"
                 min="1"
                 [disabled]="!!updatingLine[line.id]"
