@@ -44,6 +44,19 @@ function hashColor(key: string): string {
 
     <p-skeleton *ngIf="loading()" height="500px"></p-skeleton>
 
+    <!-- Error de carga -->
+    <div *ngIf="!loading() && loadError()" class="portal-empty" role="alert">
+      <div class="portal-empty-icon"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i></div>
+      <h2>No pudimos cargar el pedido</h2>
+      <p>Revisa tu conexión e intenta de nuevo.</p>
+      <div class="portal-empty-actions">
+        <button type="button" class="portal-btn-primary" (click)="load()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          Reintentar
+        </button>
+      </div>
+    </div>
+
     <ng-container *ngIf="!loading() && order() as o">
       <!-- Page header consistente -->
       <header class="portal-page-head">
@@ -767,6 +780,7 @@ export class PortalOrderDetailComponent implements OnInit {
   readonly shipments = signal<OrderShipmentEntry[]>([]);
   readonly reordering = signal(false);
   readonly reorderError = signal<string | null>(null);
+  readonly loadError = signal(false);
 
   reorder(o: Order): void {
     if (this.reordering()) return;
@@ -791,8 +805,14 @@ export class PortalOrderDetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) return;
+    this.loading.set(true);
+    this.loadError.set(false);
     forkJoin({
       order: this.api.orderById(id),
       history: this.api.orderHistory(id),
@@ -806,7 +826,10 @@ export class PortalOrderDetailComponent implements OnInit {
           this.shipments.set(shipments);
           this.loading.set(false);
         },
-        error: () => this.loading.set(false),
+        error: () => {
+          this.loadError.set(true);
+          this.loading.set(false);
+        },
       });
   }
 

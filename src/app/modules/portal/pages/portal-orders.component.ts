@@ -55,8 +55,21 @@ interface FilterChip {
 
     <p-skeleton *ngIf="loading()" height="400px"></p-skeleton>
 
+    <!-- Error de carga -->
+    <div *ngIf="!loading() && loadError()" class="portal-empty" role="alert">
+      <div class="portal-empty-icon"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i></div>
+      <h2>No pudimos cargar tus pedidos</h2>
+      <p>Revisa tu conexión e intenta de nuevo.</p>
+      <div class="portal-empty-actions">
+        <button type="button" class="portal-btn-primary" (click)="load()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          Reintentar
+        </button>
+      </div>
+    </div>
+
     <!-- Empty -->
-    <div *ngIf="!loading() && orders().length === 0" class="portal-empty">
+    <div *ngIf="!loading() && !loadError() && orders().length === 0" class="portal-empty">
       <div class="portal-empty-icon"><i class="pi pi-inbox" aria-hidden="true"></i></div>
       <h2>Sin pedidos aún</h2>
       <p>Cuando hagas tu primer pedido, lo verás aquí.</p>
@@ -404,6 +417,7 @@ export class PortalOrdersComponent implements OnInit {
   readonly loading = signal(true);
   readonly orders = signal<Order[]>([]);
   readonly statusFilter = signal<StatusFilter>('all');
+  readonly loadError = signal(false);
 
   readonly filters: FilterChip[] = [
     { key: 'all', label: 'Todos' },
@@ -420,6 +434,12 @@ export class PortalOrdersComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.loadError.set(false);
     this.api
       .myOrders({ pageSize: 100 })
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -428,7 +448,10 @@ export class PortalOrdersComponent implements OnInit {
           this.orders.set(r.data || []);
           this.loading.set(false);
         },
-        error: () => this.loading.set(false),
+        error: () => {
+          this.loadError.set(true);
+          this.loading.set(false);
+        },
       });
   }
 
