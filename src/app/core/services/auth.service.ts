@@ -107,9 +107,15 @@ export class AuthService {
       }
 
       if (writeCookie) {
-        const d = new Date();
-        d.setTime(d.getTime() + (1 * 24 * 60 * 60 * 1000));
-        document.cookie = `auth_token=${token}; expires=${d.toUTCString()}; path=/; SameSite=Lax;`;
+        // Expiración alineada al `exp` del JWT (no a un día fijo): cookie y token
+        // mueren juntos, así no queda una cookie viva apuntando a un token vencido.
+        // Fallback a 1 día si el token no trae `exp`.
+        const expMs = payload.exp ? payload.exp * 1000 : Date.now() + 24 * 60 * 60 * 1000;
+        const d = new Date(expMs);
+        // `Secure` solo bajo https (en localhost http rompería el set de la cookie).
+        // Evita que el token viaje en conexiones inseguras.
+        const secure = location.protocol === 'https:' ? ' Secure;' : '';
+        document.cookie = `auth_token=${token}; expires=${d.toUTCString()}; path=/; SameSite=Lax;${secure}`;
       }
     } catch (error) {
       console.error('Invalid token format', error);
