@@ -32,8 +32,9 @@ RUN apt-get update && \
     sed -i '/^user /d' /etc/nginx/nginx.conf && \
     chown -R node:node /var/log/nginx /var/lib/nginx /usr/share/nginx/html /etc/nginx/sites-available
 
+# API_UPSTREAM NO tiene default a propósito: si falta, start.sh aborta con
+# mensaje claro en vez de proxyar a localhost (que daría 502 silencioso).
 ENV PORT=10000 \
-    API_UPSTREAM=http://localhost:3333 \
     TZ=America/Mexico_City
 
 WORKDIR /app
