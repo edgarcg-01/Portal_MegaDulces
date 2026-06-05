@@ -1,6 +1,7 @@
 import { Injectable, NgZone, inject } from '@angular/core';
 import { onCLS, onINP, onLCP, onFCP, onTTFB, type Metric } from 'web-vitals';
 import { environment } from '../../../environments/environment';
+import { AuthService } from '../services/auth.service';
 
 /**
  * Observabilidad del Portal B2B (área de mejora #1 del review CEO).
@@ -48,6 +49,7 @@ const FLUSH_INTERVAL_MS = 15_000;
 @Injectable({ providedIn: 'root' })
 export class TelemetryService {
   private readonly zone = inject(NgZone);
+  private readonly auth = inject(AuthService);
 
   /** Una sesión = una carga de página. Permite agrupar vitals+errores+eventos. */
   private readonly sessionId = this.makeId();
@@ -124,7 +126,15 @@ export class TelemetryService {
     if (!this.buffer.length) return;
     const events = this.buffer;
     this.buffer = [];
-    const payload = JSON.stringify({ events });
+    // Atribución: sendBeacon NO puede mandar header Authorization, así que
+    // embebemos tenant_id/user_id del JWT en el payload (el backend los lee de
+    // ahí). Si no hay sesión (login page), van null → telemetría anónima.
+    const u = this.auth.user();
+    const payload = JSON.stringify({
+      events,
+      tenant_id: (u as any)?.tenant_id ?? null,
+      user_id: u?.sub ?? null,
+    });
 
     try {
       const blob = new Blob([payload], { type: 'application/json' });
