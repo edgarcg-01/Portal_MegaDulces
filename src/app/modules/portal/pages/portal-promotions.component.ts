@@ -95,7 +95,7 @@ interface OfferCard {
 
     <div *ngIf="isAdmin()" class="portal-banner" role="status">
       <i class="pi pi-eye" aria-hidden="true"></i>
-      <span><b>Vista administrador</b> — las acciones de carrito están deshabilitadas. Iniciá sesión como cliente para aprovechar promos.</span>
+      <span><b>Vista administrador</b> — las acciones de carrito están deshabilitadas. Inicia sesión como cliente para aprovechar promos.</span>
     </div>
 
     <!-- PAGE HEADER -->
@@ -161,7 +161,7 @@ interface OfferCard {
     <div *ngIf="!loading() && promos().length === 0" class="portal-empty">
       <div class="portal-empty-icon"><i class="pi pi-megaphone" aria-hidden="true"></i></div>
       <h2>Sin promociones vigentes</h2>
-      <p>No hay promociones activas en este momento. Volvé pronto.</p>
+      <p>No hay promociones activas en este momento. Vuelve pronto.</p>
       <div class="portal-empty-actions">
         <button type="button" class="portal-btn-primary" (click)="goCatalog()">
           <i class="pi pi-arrow-right" aria-hidden="true"></i> Ir al catálogo
@@ -1037,7 +1037,10 @@ export class PortalPromotionsComponent implements OnInit {
             finalize(promos.map((p) => this.enrichPromo(p, new Map())));
             return;
           }
-          this.api.listPricesForList(pl.id, this.warehouseId || undefined).subscribe({
+          // E4 — pedimos SOLO los precios de los productos que las promos
+          // referencian, no las ~7k filas del price-list completo.
+          const neededIds = this.collectPromoProductIds(promos);
+          this.api.pricesByIds(pl.id, neededIds, this.warehouseId || undefined).subscribe({
             next: (rows) => {
               const priceMap = new Map<string, PriceRow>();
               for (const r of rows) priceMap.set(r.product_id, r);
@@ -1063,6 +1066,36 @@ export class PortalPromotionsComponent implements OnInit {
     }
     this.filters.length = 0;
     this.filters.push(...out);
+  }
+
+  /**
+   * Junta los product_ids referenciados por las promos para pedir solo esos
+   * precios (E4). Mismo mapeo por tipo que `enrichPromo` — mantener en sync.
+   */
+  private collectPromoProductIds(promos: PromotionRow[]): string[] {
+    const ids: string[] = [];
+    for (const p of promos) {
+      const rules: any = (p as any).rules || {};
+      switch (p.promotion_type) {
+        case 'percent_off_product':
+        case 'nxm':
+        case 'volume_discount':
+          if (rules.product_id) ids.push(rules.product_id);
+          break;
+        case 'bundle_fixed_price':
+          if (Array.isArray(rules.items)) {
+            for (const it of rules.items) if (it.product_id) ids.push(it.product_id);
+          }
+          break;
+        case 'cross_sell_discount':
+          if (rules.trigger_product_id) ids.push(rules.trigger_product_id);
+          if (rules.target_product_id) ids.push(rules.target_product_id);
+          break;
+        default:
+          break;
+      }
+    }
+    return ids;
   }
 
   private enrichPromo(p: PromotionRow, priceMap: Map<string, PriceRow>): PromoWithItems {

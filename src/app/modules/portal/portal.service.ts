@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, defer, forkJoin, map, of, switchMap, tap } from 'rxjs';
+import { Observable, defer, from, map, mergeMap, of, switchMap, tap, throwError, toArray } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { TelemetryService } from '../../core/telemetry/telemetry.service';
@@ -333,6 +333,36 @@ export class PortalService {
   }
 
   /**
+   * Precios de un set específico de product_ids (E4 — anti over-fetch).
+   *
+   * Promociones solo necesita el precio de los ~20 productos referenciados por
+   * las promos, pero antes traía las ~7k filas del price-list con
+   * `listPricesForList` (pageSize=5000, que además TRUNCA si hay >5000 SKUs →
+   * promos sin precio en silencio). Esto pide solo lo necesario.
+   *
+   *  ── HANDOFF BACKEND: implementar `POST /price-lists/:id/prices/by-ids`
+   *     { product_ids, warehouse_id } que devuelva solo esas filas. Mientras no
+   *     exista (404/405), caemos al listado completo (comportamiento actual).
+   */
+  pricesByIds(priceListId: string, productIds: string[], warehouseId?: string): Observable<PriceRow[]> {
+    const ids = Array.from(new Set(productIds.filter(Boolean)));
+    if (ids.length === 0) return of([]);
+    const body: Record<string, unknown> = { product_ids: ids };
+    if (warehouseId) body['warehouse_id'] = warehouseId;
+    return this.http
+      .post<{ data: PriceRow[] } | PriceRow[]>(`${this.base}/price-lists/${priceListId}/prices/by-ids`, body)
+      .pipe(
+        map((r: any) => (Array.isArray(r) ? r : r?.data || [])),
+        catchError((err) => {
+          if (err?.status === 404 || err?.status === 405) {
+            return this.listPricesForList(priceListId, warehouseId);
+          }
+          return throwError(() => err);
+        }),
+      );
+  }
+
+  /**
    * Top sellers del tenant (MATERIALIZED VIEW products_top_sellers — top 1000
    * por unidades vendidas últimos 90d). Devuelve precio del price_list del
    * customer + sales_rank + units_sold + revenue.
@@ -502,36 +532,46 @@ export class PortalService {
   }
 
   /**
-   * Add masivo (canasta IA / promociones). Una sola refrescada al final
-   * en vez de N (la versión 1:1 hacía N requests `refreshCart` que duplicaban
-   * carga del endpoint /orders/my). El backend serializa con FOR UPDATE
-   * sobre el draft, así que es seguro firearlas en paralelo.
+   * Add masivo (canasta IA / promociones). Una sola refrescada al final.
+   *
+   * E4 — concurrencia acotada: antes era `forkJoin` (N POST en paralelo sin
+   * límite). Con 80 líneas eso dispara 80 requests que el browser tapona a 6
+   * conexiones y satura el pool del backend. Ahora `mergeMap` con concurrencia
+   * 4: rápido pero sin avalancha. El orden del array de salida no importa (los
+   * callers solo cuentan ok/failed y leen `label` por item fallido).
+   *
+   *  ── HANDOFF BACKEND: un endpoint `POST /orders/:id/lines/bulk` que reciba
+   *     todas las líneas en una request sería 1 round-trip en vez de N.
    */
   addLinesBatch(
     orderId: string,
     items: Array<{ product_id: string; quantity: number; label?: string }>,
   ): Observable<Array<{ ok: true; line: OrderLine; label?: string } | { ok: false; reason: string; label?: string }>> {
     if (items.length === 0) return of([]);
-    return forkJoin(
-      items.map((it) =>
-        this.http
-          .post<OrderLine>(`${this.base}/orders/${orderId}/lines`, {
-            product_id: it.product_id,
-            quantity: it.quantity,
-          })
-          .pipe(
-            map((line) => ({ ok: true as const, line, label: it.label })),
-            catchError((err) =>
-              of({
-                ok: false as const,
-                label: it.label,
-                reason:
-                  err?.error?.message || err?.message || 'Error desconocido',
-              }),
+    const CONCURRENCY = 4;
+    return from(items).pipe(
+      mergeMap(
+        (it) =>
+          this.http
+            .post<OrderLine>(`${this.base}/orders/${orderId}/lines`, {
+              product_id: it.product_id,
+              quantity: it.quantity,
+            })
+            .pipe(
+              map((line) => ({ ok: true as const, line, label: it.label })),
+              catchError((err) =>
+                of({
+                  ok: false as const,
+                  label: it.label,
+                  reason: err?.error?.message || err?.message || 'Error desconocido',
+                }),
+              ),
             ),
-          ),
+        CONCURRENCY,
       ),
-    ).pipe(tap(() => this.refreshCart()));
+      toArray(),
+      tap(() => this.refreshCart()),
+    );
   }
 
   /**
