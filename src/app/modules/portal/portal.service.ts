@@ -4,6 +4,7 @@ import { Observable, defer, from, map, mergeMap, of, switchMap, tap, throwError,
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { TelemetryService } from '../../core/telemetry/telemetry.service';
+import { HttpCacheService } from '../../core/http/http-cache.service';
 
 // ─────────── Tipos ───────────
 
@@ -178,7 +179,12 @@ export interface OrderShipmentEntry {
 export class PortalService {
   private readonly http = inject(HttpClient);
   private readonly telemetry = inject(TelemetryService);
+  private readonly cache = inject(HttpCacheService);
   private readonly base = environment.apiUrl + '/commercial';
+
+  // TTLs de cache (E6). Reference data cambia poco; catálogo/facets, moderado.
+  private static readonly TTL_REF = 5 * 60_000;
+  private static readonly TTL_CATALOG = 60_000;
 
   readonly cartLineCount = signal<number>(0);
   readonly cartTotal = signal<number>(0);
@@ -307,7 +313,9 @@ export class PortalService {
   // ─── Catalog ───
 
   listPriceLists() {
-    return this.http.get<any[]>(`${this.base}/price-lists`);
+    return this.cache.wrap('price-lists', PortalService.TTL_REF, () =>
+      this.http.get<any[]>(`${this.base}/price-lists`),
+    );
   }
 
   /**
@@ -390,7 +398,11 @@ export class PortalService {
   listCatalogProducts(warehouseId?: string): Observable<PriceRow[]> {
     let params = new HttpParams();
     if (warehouseId) params = params.set('warehouse_id', warehouseId);
-    return this.http.get<PriceRow[]>(`${this.base}/catalog/products`, { params });
+    return this.cache.wrap(
+      `catalog-products:${warehouseId ?? 'all'}`,
+      PortalService.TTL_CATALOG,
+      () => this.http.get<PriceRow[]>(`${this.base}/catalog/products`, { params }),
+    );
   }
 
   /**
@@ -434,7 +446,11 @@ export class PortalService {
     let params = new HttpParams();
     if (warehouseId) params = params.set('warehouse_id', warehouseId);
     if (brandsLimit) params = params.set('brands_limit', String(brandsLimit));
-    return this.http.get<CatalogFacets>(`${this.base}/catalog/facets`, { params });
+    return this.cache.wrap(
+      `catalog-facets:${warehouseId ?? 'all'}:${brandsLimit ?? 'def'}`,
+      PortalService.TTL_CATALOG,
+      () => this.http.get<CatalogFacets>(`${this.base}/catalog/facets`, { params }),
+    );
   }
 
   /**
@@ -472,7 +488,9 @@ export class PortalService {
   }
 
   listWarehouses() {
-    return this.http.get<any[]>(`${this.base}/warehouses`);
+    return this.cache.wrap('warehouses', PortalService.TTL_REF, () =>
+      this.http.get<any[]>(`${this.base}/warehouses`),
+    );
   }
 
   /**
@@ -483,7 +501,9 @@ export class PortalService {
    * del CLS.
    */
   myCustomerInfo() {
-    return this.http.get<any>(`${this.base}/customers/me`);
+    return this.cache.wrap('customers-me', PortalService.TTL_REF, () =>
+      this.http.get<any>(`${this.base}/customers/me`),
+    );
   }
 
   // ─── Cart (= draft order) ───
