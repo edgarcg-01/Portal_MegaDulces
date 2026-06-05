@@ -95,7 +95,7 @@ interface OfferCard {
 
     <div *ngIf="isAdmin()" class="portal-banner" role="status">
       <i class="pi pi-eye" aria-hidden="true"></i>
-      <span><b>Vista administrador</b> — las acciones de carrito están deshabilitadas. Iniciá sesión como cliente para aprovechar promos.</span>
+      <span><b>Vista administrador</b> — las acciones de carrito están deshabilitadas. Inicia sesión como cliente para aprovechar promos.</span>
     </div>
 
     <!-- PAGE HEADER -->
@@ -161,7 +161,7 @@ interface OfferCard {
     <div *ngIf="!loading() && promos().length === 0" class="portal-empty">
       <div class="portal-empty-icon"><i class="pi pi-megaphone" aria-hidden="true"></i></div>
       <h2>Sin promociones vigentes</h2>
-      <p>No hay promociones activas en este momento. Volvé pronto.</p>
+      <p>No hay promociones activas en este momento. Vuelve pronto.</p>
       <div class="portal-empty-actions">
         <button type="button" class="portal-btn-primary" (click)="goCatalog()">
           <i class="pi pi-arrow-right" aria-hidden="true"></i> Ir al catálogo
@@ -393,7 +393,7 @@ interface OfferCard {
       }
       .pp-search-icon {
         color: var(--text-faint);
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         flex-shrink: 0;
       }
       .pp-search input {
@@ -402,7 +402,7 @@ interface OfferCard {
         background: transparent;
         outline: none;
         padding: 0.75rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: var(--text-main);
         min-width: 0;
       }
@@ -436,7 +436,7 @@ interface OfferCard {
         border: 1.5px solid var(--border-color);
         border-radius: var(--r-pill);
         padding: 0.45rem 1rem;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 600;
         color: var(--text-muted);
         cursor: pointer;
@@ -455,7 +455,7 @@ interface OfferCard {
       .pp-chip-count {
         background: var(--neutral-100);
         color: var(--text-muted);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         padding: 0.1rem 0.45rem;
         border-radius: var(--r-pill);
@@ -556,7 +556,7 @@ interface OfferCard {
         align-self: flex-start;
         background: var(--brand-400);
         color: var(--neutral-950);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -575,7 +575,7 @@ interface OfferCard {
         line-height: 1.05;
       }
       .pp-bento-main-desc {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         opacity: 0.9;
         margin: 0;
         max-width: 100%;
@@ -591,13 +591,13 @@ interface OfferCard {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--brand-400);
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
-      .pp-bento-main-cta i { font-size: 0.75rem; transition: transform 200ms var(--ease-standard); }
+      .pp-bento-main-cta i { font-size: var(--fs-xs); transition: transform 200ms var(--ease-standard); }
       .pp-bento-main:hover .pp-bento-main-cta i { transform: translateX(3px); }
       .pp-bento-disabled { opacity: 0.85; }
 
@@ -632,11 +632,11 @@ interface OfferCard {
         color: var(--text-main);
         display: grid;
         place-items: center;
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         margin-bottom: 0.25rem;
       }
       .pp-bento-side-title {
-        font-size: 1.125rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         margin: 0;
@@ -644,7 +644,7 @@ interface OfferCard {
         line-height: 1.25;
       }
       .pp-bento-side-sub {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -654,7 +654,7 @@ interface OfferCard {
       .pp-bento-side-cta {
         margin-top: auto;
         padding-top: 0.5rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--text-main);
         display: inline-flex;
@@ -663,7 +663,7 @@ interface OfferCard {
         transition: gap 180ms var(--ease-standard);
       }
       .pp-bento-side:hover .pp-bento-side-cta { gap: 0.5rem; }
-      .pp-bento-side-cta i { color: var(--brand-700); font-size: 0.75rem; }
+      .pp-bento-side-cta i { color: var(--brand-700); font-size: var(--fs-xs); }
 
       /* Accent variant (Ventas Flash) */
       .pp-bento-side-accent {
@@ -684,10 +684,10 @@ interface OfferCard {
         color: var(--brand-400);
         display: grid;
         place-items: center;
-        font-size: 0.85rem;
+        font-size: var(--fs-body);
       }
       .pp-bento-flash-label {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -739,7 +739,7 @@ interface OfferCard {
         left: 0.5rem;
         background: var(--brand-400);
         color: var(--neutral-950);
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 800;
         letter-spacing: 0.04em;
         padding: 0.2rem 0.45rem;
@@ -754,7 +754,7 @@ interface OfferCard {
         color: #fff;
         display: grid;
         place-items: center;
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         letter-spacing: 0.02em;
         box-shadow: inset 0 -6px 14px rgba(0, 0, 0, 0.12);
@@ -768,14 +768,14 @@ interface OfferCard {
         min-width: 0;
       }
       .pp-offer-brand {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--text-muted);
       }
       .pp-offer-name {
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 600;
         color: var(--text-main);
         margin: 0;
@@ -793,20 +793,20 @@ interface OfferCard {
         padding-top: 0.4rem;
       }
       .pp-offer-price-old {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-faint);
         text-decoration: line-through;
         font-variant-numeric: tabular-nums;
       }
       .pp-offer-price-new {
-        font-size: 1.125rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.01em;
       }
       .pp-offer-promo-name {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-muted);
         margin: 0.25rem 0 0;
         display: inline-flex;
@@ -836,7 +836,7 @@ interface OfferCard {
         background: transparent;
         color: var(--text-main);
         font-weight: 700;
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         cursor: pointer;
         display: grid;
         place-items: center;
@@ -850,12 +850,12 @@ interface OfferCard {
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         color: var(--text-main);
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
       }
       .pp-offer-add {
         width: 100%;
         padding: 0 0.75rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
       }
 
       /* ── BASKET PROMOS section (% sobre canasta) ──────────────── */
@@ -892,7 +892,7 @@ interface OfferCard {
         color: var(--text-main);
         display: grid;
         place-items: center;
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         flex-shrink: 0;
       }
       .pp-basket-body {
@@ -902,14 +902,14 @@ interface OfferCard {
         min-width: 0;
       }
       .pp-basket-type {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--text-muted);
       }
       .pp-basket-name {
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         color: var(--text-main);
         margin: 0;
@@ -917,13 +917,13 @@ interface OfferCard {
         letter-spacing: -0.01em;
       }
       .pp-basket-desc {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
         margin: 0;
         line-height: 1.4;
       }
       .pp-basket-info {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-faint);
         margin: 0.25rem 0 0;
         display: inline-flex;
@@ -1037,7 +1037,10 @@ export class PortalPromotionsComponent implements OnInit {
             finalize(promos.map((p) => this.enrichPromo(p, new Map())));
             return;
           }
-          this.api.listPricesForList(pl.id, this.warehouseId || undefined).subscribe({
+          // E4 — pedimos SOLO los precios de los productos que las promos
+          // referencian, no las ~7k filas del price-list completo.
+          const neededIds = this.collectPromoProductIds(promos);
+          this.api.pricesByIds(pl.id, neededIds, this.warehouseId || undefined).subscribe({
             next: (rows) => {
               const priceMap = new Map<string, PriceRow>();
               for (const r of rows) priceMap.set(r.product_id, r);
@@ -1063,6 +1066,36 @@ export class PortalPromotionsComponent implements OnInit {
     }
     this.filters.length = 0;
     this.filters.push(...out);
+  }
+
+  /**
+   * Junta los product_ids referenciados por las promos para pedir solo esos
+   * precios (E4). Mismo mapeo por tipo que `enrichPromo` — mantener en sync.
+   */
+  private collectPromoProductIds(promos: PromotionRow[]): string[] {
+    const ids: string[] = [];
+    for (const p of promos) {
+      const rules: any = (p as any).rules || {};
+      switch (p.promotion_type) {
+        case 'percent_off_product':
+        case 'nxm':
+        case 'volume_discount':
+          if (rules.product_id) ids.push(rules.product_id);
+          break;
+        case 'bundle_fixed_price':
+          if (Array.isArray(rules.items)) {
+            for (const it of rules.items) if (it.product_id) ids.push(it.product_id);
+          }
+          break;
+        case 'cross_sell_discount':
+          if (rules.trigger_product_id) ids.push(rules.trigger_product_id);
+          if (rules.target_product_id) ids.push(rules.target_product_id);
+          break;
+        default:
+          break;
+      }
+    }
+    return ids;
   }
 
   private enrichPromo(p: PromotionRow, priceMap: Map<string, PriceRow>): PromoWithItems {

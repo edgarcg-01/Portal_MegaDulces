@@ -32,7 +32,7 @@ interface ChatTurn {
 const EXAMPLES = [
   'Quiero 3 cajas de chocolate y 2 de paletas',
   'Surtido para una fiesta de 50 personas',
-  '¿Qué me recomendás para reponer caramelos?',
+  '¿Qué me recomiendas para reponer caramelos?',
   'Pedido de 5,000 pesos con dulces tradicionales',
 ];
 
@@ -73,7 +73,7 @@ function hashColor(key: string): string {
         <div class="ai-head-body">
           <span class="ai-head-eyebrow">Asistente</span>
           <h1>Pedido con IA</h1>
-          <p>Decíme qué necesitás y armo el pedido con productos de tu catálogo.</p>
+          <p>Dime qué necesitas y armo el pedido con productos de tu catálogo.</p>
         </div>
         <button
           type="button"
@@ -92,9 +92,9 @@ function hashColor(key: string): string {
             <i class="pi pi-sparkles"></i>
           </div>
           <h2>¿Qué vas a pedir hoy?</h2>
-          <p>Escribime en lenguaje natural lo que necesitás. Te sugiero productos de tu catálogo con precios reales.</p>
+          <p>Escríbeme en lenguaje natural lo que necesitas. Te sugiero productos de tu catálogo con precios reales.</p>
 
-          <span class="ai-welcome-label">Probá con:</span>
+          <span class="ai-welcome-label">Prueba con:</span>
           <div class="ai-examples">
             <button
               *ngFor="let ex of examples"
@@ -121,7 +121,7 @@ function hashColor(key: string): string {
 
           <div class="ai-bubble-wrap">
             <span class="ai-bubble-role">
-              {{ t.role === 'user' ? 'Vos' : 'Asistente' }}
+              {{ t.role === 'user' ? 'Tú' : 'Asistente' }}
             </span>
             <div class="ai-bubble">
               <div class="ai-bubble-text">{{ t.content }}</div>
@@ -256,7 +256,7 @@ function hashColor(key: string): string {
         <textarea
           [(ngModel)]="input"
           rows="1"
-          placeholder="Escribí lo que necesitás… (ej: 5 cajas de chocolate y 3 de paletas)"
+          placeholder="Escribe lo que necesitas… (ej: 5 cajas de chocolate y 3 de paletas)"
           (keydown.enter)="handleEnter($event)"
           [disabled]="loading()"
           class="ai-input-field"
@@ -329,14 +329,14 @@ function hashColor(key: string): string {
         color: #fff;
         display: grid;
         place-items: center;
-        font-size: 1.5rem;
+        font-size: var(--fs-h2);
         position: relative;
         z-index: 1;
       }
       .ai-head-body { position: relative; z-index: 1; min-width: 0; }
       .ai-head-eyebrow {
         display: inline-block;
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -344,13 +344,13 @@ function hashColor(key: string): string {
       }
       .ai-head h1 {
         margin: 0;
-        font-size: 1.0625rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         letter-spacing: -0.01em;
       }
       .ai-head p {
         margin: 0.125rem 0 0;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         opacity: 0.9;
         line-height: 1.3;
       }
@@ -359,7 +359,7 @@ function hashColor(key: string): string {
         border: 1px solid var(--neutral-700);
         color: #fff;
         font-weight: 600;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         padding: 0.5rem 0.75rem;
         border-radius: var(--r-md);
         cursor: pointer;
@@ -374,7 +374,7 @@ function hashColor(key: string): string {
       @media (max-width: 640px) {
         .ai-manual span { display: none; }
         .ai-head { grid-template-columns: 48px 1fr auto; padding: 0.875rem 1rem; }
-        .ai-head-icon { width: 48px; height: 48px; font-size: 1.25rem; }
+        .ai-head-icon { width: 48px; height: 48px; font-size: var(--fs-h2); }
       }
 
       /* ── BODY ──────────────────────────────────────────────────── */
@@ -406,7 +406,7 @@ function hashColor(key: string): string {
         color: #fff;
         display: grid;
         place-items: center;
-        font-size: 2rem;
+        font-size: var(--fs-h1);
         box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.25);
         animation: floatY 3s ease-in-out infinite;
       }
@@ -422,14 +422,14 @@ function hashColor(key: string): string {
         .ai-input-send:hover { transform: none !important; }
       }
       .ai-welcome h2 {
-        font-size: 1.375rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         margin: 0 0 0.5rem;
         color: var(--text-main);
         letter-spacing: -0.015em;
       }
       .ai-welcome p {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         margin: 0 0 1.5rem;
         color: var(--text-muted);
         max-width: 480px;
@@ -439,7 +439,7 @@ function hashColor(key: string): string {
       }
       .ai-welcome-label {
         display: block;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -459,7 +459,7 @@ function hashColor(key: string): string {
         border: 1.5px solid var(--border-color);
         border-radius: var(--r-pill);
         padding: 0.5rem 0.875rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 500;
         color: var(--text-main);
         cursor: pointer;
@@ -469,7 +469,7 @@ function hashColor(key: string): string {
         transition: all 150ms var(--ease-standard);
       }
       .ai-ex-chip i {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-faint);
       }
       .ai-ex-chip:hover {
@@ -502,7 +502,7 @@ function hashColor(key: string): string {
         color: #fff;
         display: grid;
         place-items: center;
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
         flex-shrink: 0;
       }
       .ai-avatar-user {
@@ -517,7 +517,7 @@ function hashColor(key: string): string {
         min-width: 0;
       }
       .ai-bubble-role {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -540,7 +540,7 @@ function hashColor(key: string): string {
       .ai-bubble-text {
         white-space: pre-wrap;
         line-height: 1.45;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: inherit;
       }
       .ai-turn-asst .ai-bubble-text {
@@ -563,7 +563,7 @@ function hashColor(key: string): string {
         padding: 0.625rem 0.875rem;
         background: var(--surface-ground);
         border-bottom: 1px solid var(--border-color);
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -608,7 +608,7 @@ function hashColor(key: string): string {
         display: grid;
         place-items: center;
         font-weight: 800;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         letter-spacing: 0.02em;
         box-shadow: inset 0 -6px 12px rgba(0,0,0,0.12);
       }
@@ -623,7 +623,7 @@ function hashColor(key: string): string {
         min-width: 0;
       }
       .ai-sug-brand {
-        font-size: 0.6rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
@@ -632,14 +632,14 @@ function hashColor(key: string): string {
       .ai-sug-name {
         font-weight: 600;
         color: var(--text-main);
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         line-height: 1.3;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
       .ai-sug-reason {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-muted);
         margin-top: 0.125rem;
         display: inline-flex;
@@ -649,7 +649,7 @@ function hashColor(key: string): string {
       }
       .ai-sug-reason i { color: var(--text-faint); flex-shrink: 0; margin-top: 1px; }
       .ai-sug-price {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-main);
         font-weight: 700;
         margin-top: 0.125rem;
@@ -678,7 +678,7 @@ function hashColor(key: string): string {
         cursor: pointer;
         color: var(--text-main);
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
         display: grid;
         place-items: center;
         transition: background-color 100ms var(--ease-standard);
@@ -693,7 +693,7 @@ function hashColor(key: string): string {
         text-align: center;
         border: none;
         outline: none;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         background: transparent;
@@ -712,7 +712,7 @@ function hashColor(key: string): string {
         font-variant-numeric: tabular-nums;
         min-width: 76px;
         text-align: right;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
       }
       .ai-sug-remove {
         background: transparent;
@@ -758,7 +758,7 @@ function hashColor(key: string): string {
         justify-content: center;
         gap: 0.375rem;
         padding: 0.375rem 0.625rem;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 600;
         color: var(--text-main);
         background: var(--card-bg);
@@ -767,7 +767,7 @@ function hashColor(key: string): string {
         cursor: pointer;
         transition: background-color 150ms var(--ease-standard), border-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
       }
-      .ai-sug-bulk-btn i { font-size: 0.7rem; }
+      .ai-sug-bulk-btn i { font-size: var(--fs-micro); }
       .ai-sug-bulk-btn:hover:not(:disabled) {
         background: var(--neutral-100);
         border-color: var(--neutral-300);
@@ -784,14 +784,14 @@ function hashColor(key: string): string {
         gap: 0;
       }
       .ai-total-label {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-faint);
       }
       .ai-sug-total b {
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -806,7 +806,7 @@ function hashColor(key: string): string {
         padding: 0.625rem 1rem;
         min-height: 44px;
         font-weight: 700;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -869,7 +869,7 @@ function hashColor(key: string): string {
         flex: 1;
         resize: none;
         font-family: inherit;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         line-height: 1.4;
         padding: 0.625rem 0.875rem;
         border: 1.5px solid var(--border-color);
@@ -895,7 +895,7 @@ function hashColor(key: string): string {
         border: none;
         background: var(--action);
         color: var(--action-ink, #fff);
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         cursor: pointer;
         display: grid;
         place-items: center;
@@ -1052,7 +1052,7 @@ export class PortalRecommendationsComponent implements AfterViewChecked {
       this.toast.add({
         severity: 'info',
         summary: 'Vista admin',
-        detail: 'Solo lectura. Iniciá sesión como cliente para confirmar pedidos.',
+        detail: 'Solo lectura. Inicia sesión como cliente para confirmar pedidos.',
       });
       return;
     }
@@ -1142,7 +1142,7 @@ export class PortalRecommendationsComponent implements AfterViewChecked {
       this.toast.add({
         severity: added > 0 ? 'warn' : 'error',
         summary: added > 0 ? `${added} agregados, ${failed} fallaron` : `${failed} productos fallaron`,
-        detail: 'Revisá los detalles abajo.',
+        detail: 'Revisa los detalles abajo.',
         life: 5000,
       });
       for (const f of failures.slice(0, 3)) {
@@ -1157,7 +1157,7 @@ export class PortalRecommendationsComponent implements AfterViewChecked {
         this.toast.add({
           severity: 'info',
           summary: `+${failures.length - 3} más`,
-          detail: 'Revisá la consola para el detalle completo.',
+          detail: 'Revisa la consola para el detalle completo.',
           life: 4000,
         });
       }

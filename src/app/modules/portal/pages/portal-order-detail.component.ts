@@ -264,14 +264,14 @@ function hashColor(key: string): string {
         margin-bottom: 1rem;
         color: var(--text-muted);
         text-decoration: none;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         padding: 0.375rem 0.625rem;
         border-radius: var(--r-sm);
         transition: background-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
       }
       .od-back:hover { background: var(--neutral-100); color: var(--text-main); }
-      .od-back i { font-size: 0.75rem; }
+      .od-back i { font-size: var(--fs-xs); }
 
       /* ── HERO (mensaje contextual + total) ─────────────────────── */
       .od-hero {
@@ -322,7 +322,7 @@ function hashColor(key: string): string {
         color: var(--text-main);
         display: grid;
         place-items: center;
-        font-size: 1.75rem;
+        font-size: var(--fs-h1);
         position: relative;
       }
       .od-hero-draft .od-hero-icon { color: var(--warn-fg); }
@@ -330,13 +330,13 @@ function hashColor(key: string): string {
       .od-hero-fulfilled .od-hero-icon { color: var(--ok-fg); }
       .od-hero-cancelled .od-hero-icon { color: var(--bad-fg); }
       @media (max-width: 640px) {
-        .od-hero-icon { width: 56px; height: 56px; font-size: 1.5rem; }
+        .od-hero-icon { width: 56px; height: 56px; font-size: var(--fs-h2); }
       }
 
       .od-hero-body { position: relative; min-width: 0; }
       .od-hero-status {
         margin: 0 0 0.5rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: var(--text-muted);
         line-height: 1.45;
       }
@@ -344,7 +344,7 @@ function hashColor(key: string): string {
         display: flex;
         flex-wrap: wrap;
         gap: 0.875rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-faint);
       }
       .od-hero-meta i { margin-right: 0.25rem; }
@@ -356,14 +356,14 @@ function hashColor(key: string): string {
         gap: 0.25rem;
       }
       .od-hero-total-label {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--text-faint);
       }
       .od-hero-total b {
-        font-size: 1.625rem;
+        font-size: var(--fs-h1);
         font-weight: 800;
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.015em;
@@ -380,7 +380,7 @@ function hashColor(key: string): string {
       }
       .od-reorder-btn { flex-shrink: 0; }
       .od-actions-hint {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
         line-height: 1.4;
       }
@@ -394,7 +394,7 @@ function hashColor(key: string): string {
         color: var(--bad-soft-fg);
         border: 1px solid var(--bad-border);
         border-radius: var(--r-md);
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
       }
 
@@ -417,7 +417,7 @@ function hashColor(key: string): string {
       }
       .od-section-head h2 {
         margin: 0;
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-weight: 700;
         color: var(--text-main);
         display: inline-flex;
@@ -426,10 +426,10 @@ function hashColor(key: string): string {
       }
       .od-section-head h2 i {
         color: var(--text-muted);
-        font-size: 0.95rem;
+        font-size: var(--fs-h3);
       }
       .od-section-count {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
       }
 
@@ -458,7 +458,7 @@ function hashColor(key: string): string {
         display: grid;
         place-items: center;
         font-weight: 800;
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-variant-numeric: tabular-nums;
         box-shadow: inset 0 -6px 12px rgba(0,0,0,0.12);
       }
@@ -469,21 +469,21 @@ function hashColor(key: string): string {
         min-width: 0;
       }
       .od-line-label {
-        font-size: 0.6rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-faint);
       }
       .od-line-brand {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--text-muted);
       }
       .od-line-name {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
         line-height: 1.25;
@@ -491,7 +491,7 @@ function hashColor(key: string): string {
       .od-line-meta {
         display: flex;
         gap: 0.75rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
         font-variant-numeric: tabular-nums;
       }
@@ -504,7 +504,7 @@ function hashColor(key: string): string {
         min-width: 92px;
       }
       .od-line-total b {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -530,7 +530,7 @@ function hashColor(key: string): string {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
       }
       .od-totals-row span { color: var(--text-muted); }
       .od-totals-row b {
@@ -558,10 +558,10 @@ function hashColor(key: string): string {
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
       }
       .od-totals-grand b {
-        font-size: 1.25rem;
+        font-size: var(--fs-h2);
         font-weight: 800;
         color: var(--text-main);
         letter-spacing: -0.01em;
@@ -612,7 +612,7 @@ function hashColor(key: string): string {
       }
       .od-ship-folio {
         font-family: var(--font-mono, ui-monospace, monospace);
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--text-main);
         letter-spacing: 0.02em;
@@ -623,7 +623,7 @@ function hashColor(key: string): string {
         gap: 0.375rem;
         padding: 0.25rem 0.625rem;
         border-radius: var(--r-pill);
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 700;
         background: var(--neutral-100);
         color: var(--text-main);
@@ -638,13 +638,13 @@ function hashColor(key: string): string {
         display: flex;
         flex-wrap: wrap;
         gap: 0.875rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
       }
       .od-ship-meta i,
       .od-ship-stamps i {
         margin-right: 0.25rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
       }
 
       /* ── TIMELINE ─────────────────────────────────────────────── */
@@ -686,7 +686,7 @@ function hashColor(key: string): string {
         border-radius: 50%;
         display: grid;
         place-items: center;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: #fff;
         z-index: 1;
         flex-shrink: 0;
@@ -702,13 +702,13 @@ function hashColor(key: string): string {
         display: inline-flex;
         align-items: center;
         gap: 0.375rem;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--text-main);
         flex-wrap: wrap;
       }
       .od-tl-transition i {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         color: var(--text-faint);
       }
       .od-tl-from {
@@ -720,7 +720,7 @@ function hashColor(key: string): string {
         opacity: 0.7;
       }
       .od-tl-by {
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         color: var(--text-muted);
         margin-top: 0.25rem;
         display: inline-flex;
@@ -728,10 +728,10 @@ function hashColor(key: string): string {
         gap: 0.25rem;
         flex-wrap: wrap;
       }
-      .od-tl-by i { font-size: 0.65rem; }
+      .od-tl-by i { font-size: var(--fs-nano); }
       .od-tl-sep { opacity: 0.5; }
       .od-tl-reason {
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         margin: 0.375rem 0 0;
         padding: 0.375rem 0.625rem;
         background: var(--surface-ground);
@@ -743,7 +743,7 @@ function hashColor(key: string): string {
       }
       .od-tl-empty {
         color: var(--text-muted);
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         text-align: center;
         padding: 1rem;
         display: flex;
@@ -785,7 +785,7 @@ export class PortalOrderDetailComponent implements OnInit {
       },
       error: () => {
         this.reordering.set(false);
-        this.reorderError.set('No pudimos repetir el pedido. Intentá de nuevo.');
+        this.reorderError.set('No pudimos repetir el pedido. Intenta de nuevo.');
       },
     });
   }
@@ -874,7 +874,7 @@ export class PortalOrderDetailComponent implements OnInit {
   statusMessage(s: string): string {
     const m: Record<string, string> = {
       draft: 'Tu pedido está en borrador, todavía no fue enviado.',
-      pending_approval: 'Esperá a que tu pedido sea confirmado por Mega Dulces. Te avisamos cuando esté aprobado.',
+      pending_approval: 'Espera a que tu pedido sea confirmado por Mega Dulces. Te avisamos cuando esté aprobado.',
       confirmed: 'Tu pedido fue aprobado y estamos preparándolo.',
       fulfilled: 'Tu pedido fue entregado.',
       cancelled: 'Este pedido fue cancelado.',

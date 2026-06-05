@@ -241,7 +241,7 @@ import { AuthService } from '../../../core/services/auth.service';
       }
 
       .pl-hero-subtitle {
-        font-size: 1.0625rem;
+        font-size: var(--fs-h3);
         line-height: 1.5;
         opacity: 0.92;
         margin: 0 0 2rem 0;
@@ -260,12 +260,12 @@ import { AuthService } from '../../../core/services/auth.service';
         display: flex;
         align-items: center;
         gap: 0.625rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         opacity: 0.95;
       }
       .pl-hero-bullets i {
         color: var(--brand-400);
-        font-size: 1rem;
+        font-size: var(--fs-h3);
       }
 
       /* ── FORM SIDE ──────────────────────────────────────────────── */
@@ -301,7 +301,7 @@ import { AuthService } from '../../../core/services/auth.service';
       }
       .pl-form-eyebrow {
         display: inline-block;
-        font-size: 0.7rem;
+        font-size: var(--fs-micro);
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -315,7 +315,7 @@ import { AuthService } from '../../../core/services/auth.service';
       .pl-form-title {
         font-family: var(--font-display);
         font-optical-sizing: auto;
-        font-size: 1.75rem;
+        font-size: var(--fs-h1);
         font-weight: 700;
         line-height: 1.12;
         margin: 0 0 0.375rem 0;
@@ -324,7 +324,7 @@ import { AuthService } from '../../../core/services/auth.service';
       }
       .pl-form-sub {
         margin: 0;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         color: var(--text-muted);
         line-height: 1.45;
       }
@@ -343,14 +343,14 @@ import { AuthService } from '../../../core/services/auth.service';
         gap: 0.375rem;
       }
       .pl-field label {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         color: var(--text-main);
       }
       .pl-field :deep(input.p-inputtext) {
         width: 100%;
         padding: 0.75rem 0.875rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         border-radius: var(--r-md);
         border: 1.5px solid var(--border-color);
         background: var(--card-bg);
@@ -375,7 +375,7 @@ import { AuthService } from '../../../core/services/auth.service';
         background: transparent;
         border: none;
         color: var(--text-muted);
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         font-weight: 600;
         cursor: pointer;
         padding: 0.5rem 0.75rem;
@@ -406,14 +406,14 @@ import { AuthService } from '../../../core/services/auth.service';
         background: transparent;
         border: none;
         color: var(--text-muted);
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 600;
         cursor: pointer;
         padding: 0.5rem 0;
         min-height: 44px;
       }
       .pl-tenant-toggle:hover { color: var(--text-main); }
-      .pl-tenant-toggle i { font-size: 0.8rem; }
+      .pl-tenant-toggle i { font-size: var(--fs-sm); }
       .pl-tenant-toggle:focus-visible {
         outline: 2px solid var(--action);
         outline-offset: 2px;
@@ -423,7 +423,7 @@ import { AuthService } from '../../../core/services/auth.service';
       .pl-foot {
         margin: 1.25rem 0 0;
         text-align: center;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         color: var(--text-muted);
       }
       .pl-foot a {

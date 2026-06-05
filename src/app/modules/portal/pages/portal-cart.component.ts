@@ -42,7 +42,7 @@ function hashColor(key: string): string {
     ConfirmDialogModule,
     TooltipModule,
   ],
-  providers: [ConfirmationService],
+  providers: [ConfirmationService, CurrencyPipe],
   template: `
     <p-confirmDialog></p-confirmDialog>
 
@@ -52,7 +52,7 @@ function hashColor(key: string): string {
           <i class="pi pi-shopping-cart" aria-hidden="true"></i>
           Tu carrito
         </span>
-        <h1>Revisá tu pedido</h1>
+        <h1>Revisa tu pedido</h1>
         <p class="portal-page-sub" *ngIf="cart() as c">
           <span class="ca-code">{{ c.code }}</span>
           <span class="ca-sep">·</span>
@@ -76,7 +76,7 @@ function hashColor(key: string): string {
         <i class="pi pi-shopping-cart" aria-hidden="true"></i>
       </div>
       <h2>Tu carrito está vacío</h2>
-      <p>Explorá el catálogo y armá tu pedido en minutos.</p>
+      <p>Explora el catálogo y arma tu pedido en minutos.</p>
       <div class="portal-empty-actions">
         <button type="button" class="portal-btn-primary" (click)="goCatalog()">
           <i class="pi pi-th-large" aria-hidden="true"></i> Ir al catálogo
@@ -106,7 +106,7 @@ function hashColor(key: string): string {
               <div class="ca-line-meta">
                 <span class="ca-meta-item">
                   <i class="pi pi-tag"></i>
-                  {{ fmtMoney(line.unit_price) }}/u
+                  {{ line.unit_price | currency:'MXN':'symbol-narrow':'1.2-2' }}/u
                 </span>
                 <span class="ca-meta-item">
                   IVA {{ taxPct(line.tax_rate) }}%
@@ -115,7 +115,7 @@ function hashColor(key: string): string {
                   <i class="pi pi-megaphone"></i>
                   {{ line.applied_promo_code }}
                   <em *ngIf="lineSavings(line) > 0">
-                    −{{ fmtMoney(lineSavings(line)) }}
+                    −{{ lineSavings(line) | currency:'MXN':'symbol-narrow':'1.2-2' }}
                   </em>
                 </span>
               </div>
@@ -148,7 +148,7 @@ function hashColor(key: string): string {
 
             <div class="ca-line-total">
               <span class="ca-line-label">Total</span>
-              <b>{{ fmtMoney(line.line_total) }}</b>
+              <b>{{ line.line_total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
             </div>
 
             <button
@@ -185,29 +185,29 @@ function hashColor(key: string): string {
               </div>
               <div class="ca-summary-row">
                 <span>Subtotal</span>
-                <b>{{ fmtMoney(c.subtotal) }}</b>
+                <b>{{ c.subtotal | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row">
                 <span>IVA</span>
-                <b>{{ fmtMoney(c.tax_total) }}</b>
+                <b>{{ c.tax_total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row ca-summary-savings" *ngIf="totalLineSavings() > 0">
                 <span>
                   <i class="pi pi-tag"></i> Ahorro promos
                 </span>
-                <b>−{{ fmtMoney(totalLineSavings()) }}</b>
+                <b>−{{ totalLineSavings() | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
               <div class="ca-summary-row ca-summary-savings" *ngIf="basketDiscount() > 0">
                 <span>
                   <i class="pi pi-megaphone"></i> {{ c.basket_promo_code }}
                 </span>
-                <b>−{{ fmtMoney(basketDiscount()) }}</b>
+                <b>−{{ basketDiscount() | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
               </div>
             </div>
 
             <div class="ca-summary-total">
               <span>Total</span>
-              <b>{{ fmtMoney(c.total) }}</b>
+              <b>{{ c.total | currency:'MXN':'symbol-narrow':'1.2-2' }}</b>
             </div>
 
             <button
@@ -310,7 +310,7 @@ function hashColor(key: string): string {
         display: grid;
         place-items: center;
         font-weight: 800;
-        font-size: 1.125rem;
+        font-size: var(--fs-h2);
         font-variant-numeric: tabular-nums;
         box-shadow: inset 0 -8px 14px rgba(0,0,0,0.12);
         flex-shrink: 0;
@@ -326,21 +326,21 @@ function hashColor(key: string): string {
         min-width: 0;
       }
       .ca-line-label {
-        font-size: 0.625rem;
+        font-size: var(--fs-nano);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
         color: var(--text-faint);
       }
       .ca-line-brand {
-        font-size: 0.65rem;
+        font-size: var(--fs-nano);
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--text-muted);
       }
       .ca-line-name {
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
         line-height: 1.25;
@@ -348,7 +348,7 @@ function hashColor(key: string): string {
       .ca-line-meta {
         display: flex;
         gap: 0.75rem;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-muted);
       }
       .ca-meta-item { display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -375,7 +375,7 @@ function hashColor(key: string): string {
         text-align: center;
         border: none;
         outline: none;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         background: transparent;
@@ -395,7 +395,7 @@ function hashColor(key: string): string {
         cursor: pointer;
         color: var(--text-main);
         font-weight: 700;
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         display: grid;
         place-items: center;
         transition: background-color 100ms var(--ease-standard);
@@ -414,7 +414,7 @@ function hashColor(key: string): string {
         gap: 0.125rem;
       }
       .ca-line-total b {
-        font-size: 1rem;
+        font-size: var(--fs-h3);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -445,7 +445,7 @@ function hashColor(key: string): string {
         border-radius: var(--r-md);
         color: var(--text-muted);
       }
-      .ca-no-lines i { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+      .ca-no-lines i { font-size: var(--fs-h2); display: block; margin-bottom: 0.5rem; }
 
       /* ── SUMMARY ────────────────────────────────────────────────── */
       .ca-summary {
@@ -469,7 +469,7 @@ function hashColor(key: string): string {
       }
       .ca-summary-title {
         margin: 0 0 1rem;
-        font-size: 0.9375rem;
+        font-size: var(--fs-body);
         font-weight: 700;
         color: var(--text-main);
       }
@@ -482,7 +482,7 @@ function hashColor(key: string): string {
       .ca-summary-row {
         display: flex;
         justify-content: space-between;
-        font-size: 0.875rem;
+        font-size: var(--fs-body);
       }
       .ca-summary-row span { color: var(--text-muted); }
       .ca-summary-row b {
@@ -515,14 +515,14 @@ function hashColor(key: string): string {
         margin-bottom: 0.875rem;
       }
       .ca-summary-total span {
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
         color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.04em;
       }
       .ca-summary-total b {
-        font-size: 1.5rem;
+        font-size: var(--fs-h1);
         font-weight: 800;
         color: var(--text-main);
         font-variant-numeric: tabular-nums;
@@ -536,7 +536,7 @@ function hashColor(key: string): string {
         border: none;
         padding: 0.625rem;
         font-weight: 600;
-        font-size: 0.8125rem;
+        font-size: var(--fs-sm);
         cursor: pointer;
         margin-top: 0.5rem;
         border-radius: var(--r-md);
@@ -554,7 +554,7 @@ function hashColor(key: string): string {
 
       .ca-summary-note {
         margin: 0.875rem 0 0;
-        font-size: 0.75rem;
+        font-size: var(--fs-xs);
         color: var(--text-faint);
         text-align: center;
         display: flex;
@@ -668,11 +668,13 @@ export class PortalCartComponent implements OnInit {
     });
   }
 
+  private currency = inject(CurrencyPipe);
+
   confirm(): void {
     const c = this.cart();
     if (!c) return;
     this.confirmSvc.confirm({
-      message: `¿Confirmar pedido por ${this.fmtMoney(c.total)}? Vamos a reservar el stock y avisar a Mega Dulces para que lo aprueben.`,
+      message: `¿Confirmar pedido por ${this.currency.transform(c.total, 'MXN', 'symbol-narrow', '1.2-2')}? Vamos a reservar el stock y avisar a Mega Dulces para que lo aprueben.`,
       header: 'Confirmar pedido',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
@@ -756,9 +758,6 @@ export class PortalCartComponent implements OnInit {
     return String(n);
   }
 
-  fmtMoney(n: any): string {
-    return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(n) || 0);
-  }
   fmtDate(s: string): string {
     return new Date(s).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' } as any);
   }
