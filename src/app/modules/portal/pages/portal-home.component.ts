@@ -4,7 +4,8 @@ import { RouterModule, Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { SkeletonModule } from 'primeng/skeleton';
-import { PortalService, Order, PromotionRow } from '../portal.service';
+import { switchMap } from 'rxjs/operators';
+import { PortalService, Order, PromotionRow, CatalogHistoryRow } from '../portal.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { HapticService } from '../../../core/services/haptic.service';
 
@@ -211,6 +212,41 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
           <strong>WhatsApp</strong>
           <span>Soporte directo</span>
         </div>
+      </div>
+    </section>
+
+    <!-- [4.4] COMPRAR DE NUEVO — productos frecuentes con add 1-tap (patrón B2B #1) -->
+    <section *ngIf="frequentProducts().length > 0" class="ph-section">
+      <header class="ph-section-head">
+        <h2>Comprar de nuevo</h2>
+        <a routerLink="/portal/catalog" class="ph-section-link">Ver catálogo →</a>
+      </header>
+      <div class="ph-reorder-strip" role="list">
+        <article *ngFor="let p of frequentProducts(); trackBy: trackByProduct" class="ph-reorder-card" role="listitem">
+          <div class="ph-reorder-media">
+            <img *ngIf="hasImg(p)" [src]="p.image_url" [alt]="p.product_name" loading="lazy" decoding="async" (error)="onImgError(p)" />
+            <span *ngIf="!hasImg(p)" class="ph-reorder-initials">{{ initials(p) }}</span>
+            <span *ngIf="p.times_ordered > 1" class="ph-reorder-freq">{{ p.times_ordered }}×</span>
+          </div>
+          <div class="ph-reorder-body">
+            <span class="ph-reorder-brand">{{ p.brand_name || 'Sin marca' }}</span>
+            <span class="ph-reorder-name" [title]="p.product_name">{{ p.product_name }}</span>
+            <span class="ph-reorder-price">{{ +(p.price || 0) | currency:'MXN':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+          <button
+            type="button"
+            class="ph-reorder-add"
+            [class.is-added]="addedIds().has(p.product_id)"
+            [disabled]="addingId() === p.product_id"
+            (click)="addFrequent(p)"
+            [attr.aria-label]="'Agregar ' + p.product_name"
+          >
+            <i *ngIf="addingId() === p.product_id" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+            <i *ngIf="addingId() !== p.product_id && addedIds().has(p.product_id)" class="pi pi-check" aria-hidden="true"></i>
+            <i *ngIf="addingId() !== p.product_id && !addedIds().has(p.product_id)" class="pi pi-plus" aria-hidden="true"></i>
+            {{ addedIds().has(p.product_id) ? 'Agregado' : 'Agregar' }}
+          </button>
+        </article>
       </div>
     </section>
 
@@ -994,6 +1030,113 @@ const PROMOTION_TYPE_LABELS: Record<string, string> = {
         line-height: 1.3;
       }
 
+      /* ── [4.4] COMPRAR DE NUEVO (productos frecuentes) ──────────── */
+      .ph-reorder-strip {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+        scrollbar-width: thin;
+      }
+      .ph-reorder-card {
+        flex: 0 0 auto;
+        width: 160px;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        background: var(--card-bg);
+        border: 1px solid var(--neutral-200);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+      }
+      .ph-reorder-media {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--brand-50);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .ph-reorder-media img { width: 100%; height: 100%; object-fit: contain; }
+      .ph-reorder-initials {
+        font-family: var(--font-display);
+        font-size: var(--text-display-md);
+        font-weight: 800;
+        color: var(--brand-700);
+        opacity: 0.5;
+      }
+      .ph-reorder-freq {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        font-size: var(--fs-micro);
+        font-weight: 700;
+        padding: 0.1rem 0.4rem;
+        border-radius: var(--r-pill);
+        background: var(--neutral-950);
+        color: #fff;
+      }
+      .ph-reorder-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: 0.6rem 0.7rem 0.4rem;
+        min-width: 0;
+      }
+      .ph-reorder-brand {
+        font-size: var(--fs-micro);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ph-reorder-name {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: var(--neutral-950);
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.1em;
+      }
+      .ph-reorder-price {
+        font-size: var(--fs-body);
+        font-weight: 700;
+        color: var(--neutral-950);
+        margin-top: 0.15rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .ph-reorder-add {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        margin: 0 0.5rem 0.6rem;
+        min-height: 40px;
+        border: none;
+        border-radius: var(--r-md);
+        background: var(--brand-700);
+        color: #fff;
+        font-size: var(--fs-sm);
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 150ms ease, transform 100ms ease;
+      }
+      .ph-reorder-add:hover:not(:disabled) { background: var(--brand-800); }
+      .ph-reorder-add:active:not(:disabled) { transform: scale(0.97); }
+      .ph-reorder-add:disabled { opacity: 0.6; cursor: default; }
+      .ph-reorder-add.is-added { background: var(--ok-fg); }
+      @media (max-width: 640px) {
+        .ph-reorder-card { width: 140px; }
+      }
+
       /* ── SKELETONS ──────────────────────────────────────────────── */
       .ph-skel-grid, .ph-skel-list {
         margin-bottom: 2.5rem;
@@ -1017,6 +1160,14 @@ export class PortalHomeComponent {
   readonly loadingOrders = signal(true);
   readonly loadingPromos = signal(true);
   readonly reordering = signal(false);
+
+  /** "Comprar de nuevo": productos frecuentes (myCatalogHistory) + estado de add 1-tap. */
+  readonly frequentProducts = signal<CatalogHistoryRow[]>([]);
+  readonly addingId = signal<string | null>(null);
+  readonly addedIds = signal<Set<string>>(new Set<string>());
+  private custId: string | null = null;
+  private whId: string | null = null;
+  private readonly imgFailed = new Set<string>();
 
   /** Chips trending bajo el search — mock por ahora. */
   readonly trendingChips = [
@@ -1111,8 +1262,20 @@ export class PortalHomeComponent {
   constructor() {
     this.portal.myOrders({ pageSize: 6 }).subscribe({
       next: (r) => {
-        this.orders.set(r.data || []);
+        const list = r.data || [];
+        this.orders.set(list);
         this.loadingOrders.set(false);
+        // "Comprar de nuevo": deriva customer/warehouse del pedido más reciente
+        // (sin llamadas extra) y trae los productos frecuentes para add 1-tap.
+        const ref = list[0];
+        if (ref) {
+          this.custId = ref.customer_id;
+          this.whId = ref.warehouse_id;
+          this.portal.myCatalogHistory(ref.warehouse_id || undefined, { limit: 10 }).subscribe({
+            next: (rows) => this.frequentProducts.set(rows.filter((p) => p.price != null)),
+            error: () => this.frequentProducts.set([]),
+          });
+        }
       },
       error: () => {
         this.orders.set([]);
@@ -1162,6 +1325,49 @@ export class PortalHomeComponent {
   goAi(): void {
     this.haptic.selection();
     this.router.navigateByUrl('/portal/recommendations');
+  }
+
+  // ── "Comprar de nuevo" (productos frecuentes) ─────────────────────
+  hasImg(p: CatalogHistoryRow): boolean {
+    return !!p.image_url && !this.imgFailed.has(p.product_id);
+  }
+  onImgError(p: CatalogHistoryRow): void {
+    this.imgFailed.add(p.product_id);
+    this.frequentProducts.update((l) => [...l]); // re-render → cae a iniciales
+  }
+  initials(p: CatalogHistoryRow): string {
+    const src = (p.brand_name || p.product_name || '?').trim();
+    return (
+      src
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w[0] || '')
+        .join('')
+        .toUpperCase() || '?'
+    );
+  }
+  trackByProduct = (_i: number, p: CatalogHistoryRow) => p.product_id;
+
+  /** Agrega un producto frecuente al carrito en 1 tap (ensureDraft + addLine). */
+  addFrequent(p: CatalogHistoryRow): void {
+    if (this.addingId() || !this.custId || !this.whId) return;
+    this.haptic.selection();
+    this.addingId.set(p.product_id);
+    const qty = Math.max(1, Number(p.min_qty) || 1);
+    this.portal
+      .ensureDraft(this.custId, this.whId)
+      .pipe(switchMap((draft) => this.portal.addLine(draft.id, p.product_id, qty)))
+      .subscribe({
+        next: () => {
+          this.addingId.set(null);
+          this.haptic.notification('success');
+          this.addedIds.update((s) => new Set(s).add(p.product_id));
+        },
+        error: () => {
+          this.addingId.set(null);
+          this.haptic.notification('error');
+        },
+      });
   }
 
   goLastOrder(): void {
